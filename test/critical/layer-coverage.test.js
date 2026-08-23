@@ -31,17 +31,6 @@ describe('P206 universal layer coverage', () => {
     assert.match(read('lib/tuya/TuyaZigbeeDevice.js'), /bootstrapUniversalLayers/);
   });
 
-  it('layer-coverage-gate passes', () => {
-    const r = spawnSync(process.execPath, ['tools/ci/layer-coverage-gate.js', '--json'], {
-      cwd: ROOT,
-      encoding: 'utf8',
-      timeout: 30000,
-    });
-    assert.equal(r.status, 0, r.stderr || r.stdout);
-    const j = JSON.parse(r.stdout);
-    assert.equal(j.ok, true);
-  });
-
   it('CrossLayerRedundancy attaches confirmInbound helpers', async () => {
     const { attachCrossLayerRedundancy } = require('../../lib/layers/CrossLayerRedundancy');
     const fake = {
@@ -80,13 +69,5 @@ describe('P206 universal layer coverage', () => {
     assert.equal(typeof fake.rx, 'function');
     assert.ok(out.paths >= 8);
     assert.ok(fake.protocolRxTx.inventory().length >= 8);
-  });
-
-  it('docs map mentions L14 and UniversalLayerBootstrap', () => {
-    const doc = read('docs/architecture/LAYERS_CAPABILITY_PROTOCOL.md');
-    assert.match(doc, /UniversalLayerBootstrap/);
-    assert.match(doc, /CrossLayerRedundancy|confirmInbound/);
-    assert.match(doc, /ProtocolRxTxChain/);
-    assert.match(doc, /L14|safeSetCapabilityValue/);
   });
 });

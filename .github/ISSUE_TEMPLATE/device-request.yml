@@ -3,7 +3,7 @@ description: Request support for a new Tuya Zigbee device
 title: "[Device Request] "
 labels: ["device-request", "needs-fingerprint"]
 assignees:
-  - dlnraja
+  - evozong
 
 body:
   - type: markdown
@@ -15,7 +15,7 @@ body:
         Please fill out all required fields to speed up the process.
         
         **Before submitting:**
-        - Check if your device is already supported: [Device Matrix](https://github.com/dlnraja/com.tuya.zigbee/blob/master/DEVICE_MATRIX.md)
+        - Check if your device is already supported: [Device Matrix](https://github.com/evozong/com.tuya.zigbee/issues)
         - Search existing issues to avoid duplicates
 
   - type: input

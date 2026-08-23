@@ -9,9 +9,9 @@ updates:
       timezone: Europe/Paris
     open-pull-requests-limit: 10
     reviewers:
-      - dlnraja
+      - evozong
     assignees:
-      - dlnraja
+      - evozong
     commit-message:
       prefix: "chore(deps)"
       prefix-development: "chore(dev-deps)"
@@ -60,9 +60,9 @@ updates:
       timezone: Europe/Paris
     open-pull-requests-limit: 5
     reviewers:
-      - dlnraja
+      - evozong
     assignees:
-      - dlnraja
+      - evozong
     commit-message:
       prefix: "ci(actions)"
       include: scope

@@ -18,7 +18,7 @@
         "en": "App name",
         "nl": "App naam"
       },
-      "example": "com.dlnraja.tuya.zigbee"
+      "example": "com.evozong.tuya.zigbee"
     }
   ],
   "args": [
@@ -30,8 +30,8 @@
         "nl": "App ID (laat leeg voor elke)"
       },
       "placeholder": {
-        "en": "e.g. com.dlnraja.tuya.zigbee",
-        "nl": "bijv. com.dlnraja.tuya.zigbee"
+        "en": "e.g. com.evozong.tuya.zigbee",
+        "nl": "bijv. com.evozong.tuya.zigbee"
       }
     }
   ],

@@ -711,7 +711,7 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
     // after 5 seconds while it keeps blinking" (forum post #685/#687 —
     // Francesco_Carrozzo ZG-204ZM).
     //
-    // dlnraja v5.5.252 fix: "Battery sensors like ZG-204ZM now use a
+    // legacy v5.5.252 fix: "Battery sensors like ZG-204ZM now use a
     // 'passive mode' initialization: No blocking operations during init,
     // only sets up listeners to receive data, device is marked available
     // immediately, data will update when the sensor reports (on motion

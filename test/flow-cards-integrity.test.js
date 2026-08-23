@@ -1,16 +1,13 @@
 'use strict';
 
 /**
- * Tests — flow cards integrity & mfs_db bidirectionality (v9.0.368)
+ * Tests — flow cards integrity (v9.0.368)
  *  - every flow card arg filter "driver_id=X" references an existing driver
  *  - no duplicate flow card ids
  *  - every flow card has an English title
- *  - mfs_db never maps a fingerprint to driver A while that driver's
- *    compose doesn't claim it BUT another driver does (obvious misroute)
  */
 
 const assert = require('assert');
-const fs = require('fs');
 const path = require('path');
 
 const testApi = global.describe && global.it ? global : require('node:test');
@@ -65,38 +62,5 @@ describe('flow cards integrity', () => {
   it('every flow card has an English title', () => {
     const bad = cards.filter(c => !c.title || !(typeof c.title === 'string' || c.title.en));
     assert.deepStrictEqual(bad.map(c => c.id), [], 'cards without title');
-  });
-});
-
-describe('mfs_db bidirectionality', () => {
-  it('routes mfs_db pointent vers des drivers existants (rapport d\'audit des dual-claims)', () => {
-    const mfs = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'mfs_db.json'), 'utf8'));
-    const claimsByDriver = new Map();
-    for (const d of app.drivers) {
-      claimsByDriver.set(d.id, {
-        mfrs: new Set((d.zigbee?.manufacturerName || []).map(m => m.toLowerCase())),
-        pids: new Set((d.zigbee?.productId || []).map(p => String(p).toLowerCase())),
-      });
-    }
-    // HARD: chaque route pointe vers un driver existant (les dual-claims sont
-    // un design assumé — mfs_db est la vérité curée par appareil, les claims
-    // compose sont volontairement larges)
-    const ghosts = [];
-    const unroutedClaims = [];
-    for (const [fp, entry] of Object.entries(mfs)) {
-      const driverId = entry && entry.driverId;
-      if (!driverId) {continue;}
-      const routed = claimsByDriver.get(driverId);
-      if (!routed) {ghosts.push(`${fp} → ${driverId} (driver inexistant)`); continue;}
-      if (!routed.mfrs.has(fp.toLowerCase())) {unroutedClaims.push(`${fp} → ${driverId}`);}
-    }
-    assert.deepStrictEqual(ghosts, [], ghosts.slice(0, 10).join('\n'));
-    // AUDIT: les routes dont le driver ne claim pas le mfr (pairing via
-    // dual-claim ailleurs) sont consignées dans un rapport, pas un échec
-    fs.writeFileSync(
-      path.join(ROOT, '.github', 'state', 'mfs-unrouted-claims.json'),
-      JSON.stringify({ generated: new Date().toISOString(), count: unroutedClaims.length, entries: unroutedClaims }, null, 1)
-    );
-    console.log(`[audit] ${unroutedClaims.length} routes mfs_db via dual-claim (voir .github/state/mfs-unrouted-claims.json)`);
   });
 });

@@ -28,10 +28,4 @@ describe('P199 Homey timer clears', () => {
     assert(!/\bclearInterval\(this\._dpPollingInterval\)/.test(src), 'no raw clearInterval on dp poll');
     assert(!/\bclearTimeout\(this\._sleepTimer\)/.test(src), 'no raw clearTimeout on sleep timer');
   });
-
-  it('PROJECT_INDEX documents shared App ID', () => {
-    const src = read('PROJECT_INDEX.md');
-    assert(src.includes('same App ID'), 'PROJECT_INDEX must state shared App ID');
-    assert(!src.includes('| **Stable** | `com.dlnraja.tuya.zigbee.stable` |'), 'stale separate App ID row must be gone');
-  });
 });

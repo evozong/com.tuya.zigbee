@@ -14,7 +14,7 @@
     {
       "name": "device",
       "type": "device",
-      "filter": "driver_uri=homey:app:com.dlnraja.tuya.zigbee"
+      "filter": "driver_uri=homey:app:com.evozong.tuya.zigbee"
     }
   ]
 }

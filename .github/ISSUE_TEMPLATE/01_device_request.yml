@@ -3,7 +3,7 @@ description: Request support for a new Zigbee device (local control)
 title: "[Device] "
 labels: ["device-request", "needs-review"]
 assignees:
-  - dlnraja
+  - evozong
 
 body:
   - type: markdown

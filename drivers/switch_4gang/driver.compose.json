@@ -973,7 +973,7 @@
   },
   "metadata": {
     "app": {
-      "id": "com.dlnraja.tuya.zigbee",
+      "id": "com.evozong.tuya.zigbee",
       "name": "Tuya Unified Zigbee",
       "version": "4.1.3",
       "api": {

@@ -2,20 +2,20 @@
 # Code Owners for com.tuya.zigbee
 
 # Global owners
-* @dlnraja
+* @evozong
 
 # Drivers
-drivers/ @dlnraja
+drivers/ @evozong
 
 # Scripts
-scripts/ @dlnraja
+scripts/ @evozong
 
 # Documentation
-*.md @dlnraja
-README* @dlnraja
+*.md @evozong
+README* @evozong
 
 # GitHub Actions
-.github/ @dlnraja
+.github/ @evozong
 
 # Templates
-templates/ @dlnraja
+templates/ @evozong

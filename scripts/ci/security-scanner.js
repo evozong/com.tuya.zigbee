@@ -444,7 +444,7 @@ async function main() {
     console.log(`${YELLOW}   Remove generated/private artifacts from Git, rotate any exposed credentials, then rerun this scanner.${RESET}`);
     if (gitTokenFound) {
       console.log(`${RED}🚨 CRITICAL: Git remote URL contains an embedded token!${RESET}`);
-      console.log(`${YELLOW}   Fix: git remote set-url origin https://github.com/dlnraja/com.tuya.zigbee.git${RESET}`);
+      console.log(`${YELLOW}   Fix: git remote set-url origin https://github.com/evozong/com.tuya.zigbee.git${RESET}`);
       console.log(`${RED}   Also revoke the token at: https://github.com/settings/tokens${RESET}`);
     }
     console.log('');

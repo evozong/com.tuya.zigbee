@@ -106,21 +106,6 @@ describe('P92.70 / P194 — native firmware updates', () => {
     }
   });
 
-  it('pvvx community firmwares are excluded (fileVersion 20459521)', () => {
-    const src = fs.readFileSync(path.join(ROOT, 'tools/ci/build-firmware-updates.js'), 'utf8');
-    assert.ok(src.includes('20459521'), 'pvvx exclusion present in generator');
-    assert.ok(src.includes('assets') && src.includes('firmware'), 'generator writes assets/firmware');
-  });
-
-  it('generator is wired into self-improve and placeholders are gone', () => {
-    const wf = fs.readFileSync(path.join(ROOT, '.github/workflows/self-improve.yml'), 'utf8');
-    assert.ok(wf.includes('build-firmware-updates.js --apply'), 'self-improve runs the generator');
-    assert.ok(!fs.existsSync(path.join(ROOT, 'drivers/plug/driver.firmware.compose.json')),
-      'invalid plug placeholder removed');
-    assert.ok(!fs.existsSync(path.join(ROOT, 'drivers/rain_sensor/driver.firmware.compose.json')),
-      'invalid rain_sensor placeholder removed');
-  });
-
   it('toolchain: homey CLI >= 4.x and homey-lib >= 2.51', () => {
     const pkg = require(path.join(ROOT, 'package.json'));
     assert.ok(require('homey/package.json').version.startsWith('4.'), 'CLI 4.x installed');

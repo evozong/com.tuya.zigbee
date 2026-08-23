@@ -69,3 +69,10 @@ interoperability data and are not subject to copyright. All original code in
 this repository is licensed under MIT (see LICENSE). No code was copied from
 the projects above; implementations are original and inspired by documented
 protocol behavior.
+
+FORK NOTICE
+-----------
+This is an independently maintained fork (com.evozong.tuya.zigbee), based on
+"Universal Tuya for Homey" by Dylan Rajasekaram (dlnraja), itself a fork of
+Johan Bendz's original com.tuya.zigbee. All original attributions above are
+preserved per their MIT/Apache-2.0/BSD-3/EPL-2.0 terms.

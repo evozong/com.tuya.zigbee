@@ -1,6 +1,6 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
-  "id": "com.dlnraja.tuya.zigbee",
+  "id": "com.evozong.tuya.zigbee",
   "version": "9.0.626",
   "compatibility": ">=12.2.0",
   "platforms": [
@@ -68,32 +68,23 @@
     "xlarge": "/assets/images/xlarge.png"
   },
   "author": {
-    "name": "Dylan Rajasekaram",
-    "email": "dlnraja@gmail.com"
+    "name": "evozong",
+    "email": "evozong@gmail.com"
   },
   "contributors": {
     "developers": [
       {
-        "name": "Dylan Rajasekaram",
-        "email": "dlnraja@gmail.com"
+        "name": "evozong",
+        "email": "evozong@gmail.com"
       }
     ]
   },
-  "contributing": {
-    "donate": {
-      "paypal": {
-        "username": "dlnraja"
-      }
-    }
-  },
-  "support": "mailto:dlnraja@gmail.com",
-  "homepage": "https://community.homey.app/t/app-pro-universal-tuya-zigbee-device-app-test/140352",
+  "support": "mailto:evozong@gmail.com",
   "bugs": {
-    "url": "https://github.com/dlnraja/com.tuya.zigbee/issues"
+    "url": "https://github.com/evozong/com.tuya.zigbee/issues"
   },
   "brandColor": "#008C73",
-  "homeyCommunityTopicId": 140352,
-  "source": "https://github.com/dlnraja/com.tuya.zigbee",
+  "source": "https://github.com/evozong/com.tuya.zigbee",
   "sdk": 3,
   "api": {
     "getDevices": {
@@ -131,7 +122,7 @@
               "en": "App name",
               "nl": "App naam"
             },
-            "example": "com.dlnraja.tuya.zigbee"
+            "example": "com.evozong.tuya.zigbee"
           }
         ],
         "args": [
@@ -143,8 +134,8 @@
               "nl": "App ID (laat leeg voor elke)"
             },
             "placeholder": {
-              "en": "e.g. com.dlnraja.tuya.zigbee",
-              "nl": "bijv. com.dlnraja.tuya.zigbee"
+              "en": "e.g. com.evozong.tuya.zigbee",
+              "nl": "bijv. com.evozong.tuya.zigbee"
             }
           }
         ],
@@ -70926,8 +70917,8 @@
               "nl": "App ID"
             },
             "placeholder": {
-              "en": "e.g. com.dlnraja.tuya.zigbee",
-              "nl": "bijv. com.dlnraja.tuya.zigbee"
+              "en": "e.g. com.evozong.tuya.zigbee",
+              "nl": "bijv. com.evozong.tuya.zigbee"
             }
           }
         ],
@@ -88401,7 +88392,7 @@
           {
             "name": "device",
             "type": "device",
-            "filter": "driver_uri=homey:app:com.dlnraja.tuya.zigbee"
+            "filter": "driver_uri=homey:app:com.evozong.tuya.zigbee"
           }
         ]
       },
@@ -89242,7 +89233,7 @@
           {
             "name": "device",
             "type": "device",
-            "filter": "driver_uri=homey:app:com.dlnraja.tuya.zigbee"
+            "filter": "driver_uri=homey:app:com.evozong.tuya.zigbee"
           },
           {
             "name": "gang",
@@ -89298,7 +89289,7 @@
           {
             "name": "device",
             "type": "device",
-            "filter": "driver_uri=homey:app:com.dlnraja.tuya.zigbee"
+            "filter": "driver_uri=homey:app:com.evozong.tuya.zigbee"
           },
           {
             "name": "gang",
@@ -130516,7 +130507,7 @@
       },
       "metadata": {
         "app": {
-          "id": "com.dlnraja.tuya.zigbee",
+          "id": "com.evozong.tuya.zigbee",
           "name": "Universal Tuya Zigbee",
           "version": "4.1.3",
           "api": {
@@ -141431,7 +141422,7 @@
       },
       "metadata": {
         "app": {
-          "id": "com.dlnraja.tuya.zigbee",
+          "id": "com.evozong.tuya.zigbee",
           "name": "Universal Tuya Zigbee",
           "version": "4.1.3",
           "api": {
@@ -143565,7 +143556,7 @@
       },
       "metadata": {
         "app": {
-          "id": "com.dlnraja.tuya.zigbee",
+          "id": "com.evozong.tuya.zigbee",
           "name": "Universal Tuya Zigbee",
           "version": "4.1.3",
           "api": {
@@ -151653,7 +151644,7 @@
       },
       "metadata": {
         "app": {
-          "id": "com.dlnraja.tuya.zigbee",
+          "id": "com.evozong.tuya.zigbee",
           "name": "Universal Tuya Zigbee",
           "version": "4.1.3",
           "api": {
@@ -152920,7 +152911,7 @@
       },
       "metadata": {
         "app": {
-          "id": "com.dlnraja.tuya.zigbee",
+          "id": "com.evozong.tuya.zigbee",
           "name": "Universal Tuya Zigbee",
           "version": "4.1.3",
           "api": {
@@ -154702,7 +154693,7 @@
       },
       "metadata": {
         "app": {
-          "id": "com.dlnraja.tuya.zigbee",
+          "id": "com.evozong.tuya.zigbee",
           "name": "Universal Tuya Zigbee",
           "version": "4.1.3",
           "api": {
@@ -156080,7 +156071,7 @@
       },
       "metadata": {
         "app": {
-          "id": "com.dlnraja.tuya.zigbee",
+          "id": "com.evozong.tuya.zigbee",
           "name": "Tuya Unified Zigbee",
           "version": "4.1.3",
           "api": {
@@ -156653,7 +156644,7 @@
       },
       "metadata": {
         "app": {
-          "id": "com.dlnraja.tuya.zigbee",
+          "id": "com.evozong.tuya.zigbee",
           "name": "Tuya Unified Zigbee",
           "version": "4.1.3",
           "api": {
@@ -157288,7 +157279,7 @@
       },
       "metadata": {
         "app": {
-          "id": "com.dlnraja.tuya.zigbee",
+          "id": "com.evozong.tuya.zigbee",
           "name": "Tuya Unified Zigbee",
           "version": "4.1.3",
           "api": {
@@ -170663,7 +170654,7 @@
       },
       "metadata": {
         "app": {
-          "id": "com.dlnraja.tuya.zigbee",
+          "id": "com.evozong.tuya.zigbee",
           "name": "Universal Tuya Zigbee",
           "version": "4.1.3",
           "api": {
@@ -175288,7 +175279,7 @@
       },
       "metadata": {
         "app": {
-          "id": "com.dlnraja.tuya.zigbee",
+          "id": "com.evozong.tuya.zigbee",
           "name": "Universal Tuya Zigbee",
           "version": "4.1.3",
           "api": {
@@ -177547,7 +177538,7 @@
       },
       "metadata": {
         "app": {
-          "id": "com.dlnraja.tuya.zigbee",
+          "id": "com.evozong.tuya.zigbee",
           "name": "Universal Tuya Zigbee",
           "version": "4.1.3",
           "api": {
@@ -179243,7 +179234,7 @@
       },
       "metadata": {
         "app": {
-          "id": "com.dlnraja.tuya.zigbee",
+          "id": "com.evozong.tuya.zigbee",
           "name": "Tuya Unified Zigbee",
           "version": "4.1.3",
           "api": {
@@ -179769,7 +179760,7 @@
       },
       "metadata": {
         "app": {
-          "id": "com.dlnraja.tuya.zigbee",
+          "id": "com.evozong.tuya.zigbee",
           "name": "Tuya Unified Zigbee",
           "version": "4.1.3",
           "api": {
@@ -189966,7 +189957,7 @@
       },
       "metadata": {
         "app": {
-          "id": "com.dlnraja.tuya.zigbee",
+          "id": "com.evozong.tuya.zigbee",
           "name": "Universal Tuya Zigbee",
           "version": "4.1.3",
           "api": {
@@ -193078,7 +193069,7 @@
       },
       "metadata": {
         "app": {
-          "id": "com.dlnraja.tuya.zigbee",
+          "id": "com.evozong.tuya.zigbee",
           "name": "Universal Tuya Zigbee",
           "version": "4.1.3",
           "api": {
@@ -199548,7 +199539,7 @@
       },
       "metadata": {
         "app": {
-          "id": "com.dlnraja.tuya.zigbee",
+          "id": "com.evozong.tuya.zigbee",
           "name": "Universal Tuya Zigbee",
           "version": "4.1.3",
           "api": {
@@ -222605,7 +222596,7 @@
       },
       "metadata": {
         "app": {
-          "id": "com.dlnraja.tuya.zigbee",
+          "id": "com.evozong.tuya.zigbee",
           "name": "Tuya Unified Zigbee",
           "version": "4.1.3",
           "api": {
@@ -225471,7 +225462,7 @@
       },
       "metadata": {
         "app": {
-          "id": "com.dlnraja.tuya.zigbee",
+          "id": "com.evozong.tuya.zigbee",
           "name": "Tuya Unified Zigbee",
           "version": "4.1.3",
           "api": {
@@ -226750,7 +226741,7 @@
       },
       "metadata": {
         "app": {
-          "id": "com.dlnraja.tuya.zigbee",
+          "id": "com.evozong.tuya.zigbee",
           "name": "Tuya Unified Zigbee",
           "version": "4.1.3",
           "api": {
@@ -227857,7 +227848,7 @@
       },
       "metadata": {
         "app": {
-          "id": "com.dlnraja.tuya.zigbee",
+          "id": "com.evozong.tuya.zigbee",
           "name": "Tuya Unified Zigbee",
           "version": "4.1.3",
           "api": {
@@ -229184,7 +229175,7 @@
       },
       "metadata": {
         "app": {
-          "id": "com.dlnraja.tuya.zigbee",
+          "id": "com.evozong.tuya.zigbee",
           "name": "Tuya Unified Zigbee",
           "version": "4.1.3",
           "api": {
@@ -230491,7 +230482,7 @@
       },
       "metadata": {
         "app": {
-          "id": "com.dlnraja.tuya.zigbee",
+          "id": "com.evozong.tuya.zigbee",
           "name": "Tuya Unified Zigbee",
           "version": "7.5.50",
           "api": {
@@ -231168,7 +231159,7 @@
       },
       "metadata": {
         "app": {
-          "id": "com.dlnraja.tuya.zigbee",
+          "id": "com.evozong.tuya.zigbee",
           "name": "Universal Tuya Zigbee",
           "version": "4.1.3",
           "api": {

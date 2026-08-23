@@ -614,7 +614,7 @@ class MotionSensorDevice extends UnifiedSensorBase {
     // waiting for an ACK from the device, which has already gone to sleep.
     // Forum post #685/#687 (Francesco_Carrozzo): device "becomes unavailable
     // after 5 seconds while it keeps blinking" = configureAttributeReporting
-    // timeout. dlnraja v5.5.252 fix: "passive mode initialization".
+    // timeout. legacy v5.5.252 fix: "passive mode initialization".
     const configureReportingPayload = [
         {
           cluster: 'ssIasZone',

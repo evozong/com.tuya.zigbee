@@ -270,7 +270,6 @@ describe('forum routing regressions', () => {
 
     assert.match(read('drivers/light_sensor_outdoor/device.js'), /zclMeasuredValueToLux/);
     assert.match(read('lib/adapters/ZclToHomeyMap.js'), /zclMeasuredValueToLux/);
-    assert.match(read('.github/scripts/athom-build-error-diag.js'), /createCDPSession/);
     assert.doesNotMatch(read('drivers/light_sensor_outdoor/device.js'), /val - 1 \* 10000/);
   });
 

@@ -1,5 +1,5 @@
 {
-  "id": "com.dlnraja.tuya.zigbee",
+  "id": "com.evozong.tuya.zigbee",
   "version": "9.0.626",
   "compatibility": ">=12.2.0",
   "platforms": [
@@ -67,32 +67,23 @@
     "xlarge": "/assets/images/xlarge.png"
   },
   "author": {
-    "name": "Dylan Rajasekaram",
-    "email": "dlnraja@gmail.com"
+    "name": "evozong",
+    "email": "evozong@gmail.com"
   },
   "contributors": {
     "developers": [
       {
-        "name": "Dylan Rajasekaram",
-        "email": "dlnraja@gmail.com"
+        "name": "evozong",
+        "email": "evozong@gmail.com"
       }
     ]
   },
-  "contributing": {
-    "donate": {
-      "paypal": {
-        "username": "dlnraja"
-      }
-    }
-  },
-  "support": "mailto:dlnraja@gmail.com",
-  "homepage": "https://community.homey.app/t/app-pro-universal-tuya-zigbee-device-app-test/140352",
+  "support": "mailto:evozong@gmail.com",
   "bugs": {
-    "url": "https://github.com/dlnraja/com.tuya.zigbee/issues"
+    "url": "https://github.com/evozong/com.tuya.zigbee/issues"
   },
   "brandColor": "#008C73",
-  "homeyCommunityTopicId": 140352,
-  "source": "https://github.com/dlnraja/com.tuya.zigbee",
+  "source": "https://github.com/evozong/com.tuya.zigbee",
   "sdk": 3,
   "api": {
     "getDevices": {

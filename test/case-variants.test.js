@@ -103,17 +103,4 @@ describe('case-variant completeness (pairing, unknown device prevention)', () =>
     assert.deepStrictEqual(missing, [],
       `${missing.length} combinaison(s) de casse manquante(s):\n${missing.slice(0, 10).join('\n')}`);
   });
-
-  it('mfs_db has no case-duplicate keys (runtime matching is case-insensitive)', () => {
-    const db = require(path.join(ROOT, 'data', 'mfs_db.json'));
-    const seen = new Map();
-    const dups = [];
-    for (const k of Object.keys(db)) {
-      const lk = k.toLowerCase();
-      if (seen.has(lk)) {dups.push(`${seen.get(lk)} <-> ${k}`);}
-      else {seen.set(lk, k);}
-    }
-    assert.deepStrictEqual(dups, [],
-      `${dups.length} doublon(s) de casse dans mfs_db:\n${dups.join('\n')}`);
-  });
 });

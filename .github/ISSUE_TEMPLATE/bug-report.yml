@@ -3,7 +3,7 @@ description: Report a bug or issue with an existing driver
 title: "[Bug] "
 labels: ["bug", "needs-triage"]
 assignees:
-  - dlnraja
+  - evozong
 
 body:
   - type: markdown

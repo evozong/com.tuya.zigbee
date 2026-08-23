@@ -3,7 +3,7 @@ description: Suggest a new feature or enhancement
 title: "[Feature] "
 labels: ["enhancement", "needs-review"]
 assignees:
-  - dlnraja
+  - evozong
 
 body:
   - type: markdown

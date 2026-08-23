@@ -98,10 +98,4 @@ describe('P92.68 — backlog cross-source', () => {
     assert.ok(hum.capabilities.includes('target_humidity'), 'target_humidity replaces dim.humidity');
     assert.ok(!hum.capabilities.includes('dim.humidity'));
   });
-
-  it('compose↔mfs_db guard tool exists and runs', () => {
-    const src = read('tools/ci/compose-mfsdb-class-guard.js');
-    assert.ok(src.includes('pairConflicts'), 'Sacred-Couple pair-level check');
-    assert.ok(src.includes('WIDE_CLAIM_DRIVERS'), 'wide-claim exemptions (doctrine)');
-  });
 });

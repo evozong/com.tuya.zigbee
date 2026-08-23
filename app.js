@@ -40,7 +40,7 @@ try {
 // v9.0.249 (P59): Install getManufacturerName() globally on ZigBeeDevice.
 // Forum crash reference (topic 140352):
 //   - #2044 "this.getManufacturerName is not a function" (presence radar)
-//   - #2045 dlnraja v8.1.5 fix
+//   - #2045 legacy v8.1.5 fix
 //   - #2033 #2046 multiple users with presence-sensor crashes
 // Drivers historically used `MfrHelper.getManufacturerName(this)` (a free
 // function). A few wrote `this.getManufacturerName()` thinking it was a method.
@@ -541,18 +541,6 @@ class TuyaUnifiedZigbeeApp extends Homey.App {
             this.availabilityManager.start();
             this._availabilityStarted = true;
           }
-          if (!this.liveDataUpdater) {
-            try {
-              const LiveDataUpdater = require('./lib/dynamic/LiveDataUpdater');
-              this.liveDataUpdater = new LiveDataUpdater(this.homey, this.log.bind(this));
-              await this.liveDataUpdater.start();
-              const FingerprintMatcher = require('./lib/utils/fingerprint-matcher');
-              FingerprintMatcher.setOverlayProvider(() => this.liveDataUpdater?.getOverlay?.() || null);
-              this.log('✅ LiveDataUpdater started (retry pass)');
-            } catch (err) {
-              this.log('⚠️ LiveDataUpdater retry skipped:', err.message);
-            }
-          }
           this.log('✅ Deferred feature engines started (retry, heap recovered)');
         }
         await this._scanForPhantomDevices();
@@ -572,21 +560,6 @@ class TuyaUnifiedZigbeeApp extends Homey.App {
       this.predictiveHealthEngine = new PredictiveHealthEngine(this.homey);
       if (allowHeavy) {this.predictiveHealthEngine.start();}
 
-      if (allowHeavy) {
-        try {
-          const LiveDataUpdater = require('./lib/dynamic/LiveDataUpdater');
-          this.liveDataUpdater = new LiveDataUpdater(this.homey, this.log.bind(this));
-          await this.liveDataUpdater.start();
-          const FingerprintMatcher = require('./lib/utils/fingerprint-matcher');
-          FingerprintMatcher.setOverlayProvider(() => this.liveDataUpdater?.getOverlay?.() || null);
-          this.log('✅ LiveDataUpdater started (gh-pages feed, 24h cycle)');
-        } catch (err) {
-          this.error('⚠️ LiveDataUpdater failed (non-critical, local data only):', err.message);
-        }
-      } else {
-        this.log('⏭️ LiveDataUpdater skipped (heap budget)');
-      }
-
       if (retry && this.featureFlowCards) {
         if (allowHeavy) {
           try { this.scheduleManager?.start?.(); } catch (_e) { /* already started */ }
@@ -601,18 +574,6 @@ class TuyaUnifiedZigbeeApp extends Homey.App {
             }
             this.availabilityManager.start();
             this._availabilityStarted = true;
-          }
-          if (!this.liveDataUpdater) {
-            try {
-              const LiveDataUpdater = require('./lib/dynamic/LiveDataUpdater');
-              this.liveDataUpdater = new LiveDataUpdater(this.homey, this.log.bind(this));
-              await this.liveDataUpdater.start();
-              const FingerprintMatcher = require('./lib/utils/fingerprint-matcher');
-              FingerprintMatcher.setOverlayProvider(() => this.liveDataUpdater?.getOverlay?.() || null);
-              this.log('✅ LiveDataUpdater started (retry pass)');
-            } catch (err) {
-              this.log('⚠️ LiveDataUpdater retry skipped:', err.message);
-            }
           }
           this.log('✅ Deferred feature engines started (retry, heap recovered)');
         }
@@ -1214,7 +1175,6 @@ class TuyaUnifiedZigbeeApp extends Homey.App {
     try { if (this.analytics?.destroy) { this.analytics.destroy(); this.analytics = null; } } catch (e) {}
     try { if (this.healthMonitor?.destroy) { this.healthMonitor.destroy(); this.healthMonitor = null; } } catch (e) {}
     try { if (this.discovery?.stop) { await this.discovery.stop(); this.discovery = null; } } catch (e) {}
-    try { if (this.liveDataUpdater?.stop) { this.liveDataUpdater.stop(); this.liveDataUpdater = null; } } catch (e) {}
 
     // v9.1.0: Cleanup new feature modules
     try { if (this.groupManager?.destroy) { this.groupManager.destroy(); this.groupManager = null; } } catch (e) {}

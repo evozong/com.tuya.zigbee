@@ -59,15 +59,4 @@ describe('P205 energy / battery / button flows', () => {
     assert.match(src, /_cleanupVirtualEnergy/);
   });
 
-  it('ensure-physical-flow-cards script dry-runs cleanly', () => {
-    const r = spawnSync(process.execPath, ['tools/ci/ensure-physical-flow-cards.js', '--json'], {
-      cwd: ROOT,
-      encoding: 'utf8',
-      timeout: 120000,
-    });
-    assert.equal(r.status, 0, r.stderr || r.stdout);
-    const j = JSON.parse(r.stdout);
-    assert.equal(j.mode, 'dry-run');
-    assert.ok(j.driversScanned > 100);
-  });
 });

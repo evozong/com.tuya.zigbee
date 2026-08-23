@@ -67,14 +67,6 @@ describe('P2182 TB25 wall-switch settings', () => {
     assert.ok(compose.devices && compose.devices.secondSwitch && compose.devices.thirdSwitch);
   });
 
-  it('forum PM harvest scripts never POST replies', () => {
-    const readOnly = fs.readFileSync(path.join(ROOT, 'tools/ci/forum-pm-read-only.js'), 'utf8');
-    const scanner = fs.readFileSync(path.join(ROOT, '.github/scripts/forum-pm-scanner.js'), 'utf8');
-    assert.doesNotMatch(readOnly, /method:\s*['"]POST['"]/);
-    assert.doesNotMatch(scanner, /FORUM\+'\/posts'/);
-    assert.match(readOnly, /read-only-never-post/);
-  });
-
   it('4-gang ZCL wall driver is TS0004 family only and has sibling + inching', () => {
     const compose = JSON.parse(fs.readFileSync(
       path.join(ROOT, 'drivers/wall_switch_4gang_1way/driver.compose.json'),

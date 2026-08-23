@@ -64,8 +64,7 @@ All driver images should have energy badge in **bottom-right corner**:
 ### PNG Files
 Run optimization script to reduce file sizes:
 ```bash
-node scripts/automation/OPTIMIZE_PNG_IMAGES.js
-pwsh scripts/optimize-images.ps1
+npm run optimize:build-images
 ```
 
 ### SVG to PNG Conversion
@@ -87,12 +86,7 @@ drivers/[driver-name]/
 
 ### Adding Energy Badge to Driver Image
 
-Use overlay script:
-```bash
-node scripts/automation/ADD_ENERGY_BADGES.js
-```
-
-Or manually with ImageMagick:
+Manually with ImageMagick:
 ```bash
 magick composite -gravity SouthEast -geometry +10+10 \
   assets/icons/power-battery.svg \
@@ -100,15 +94,8 @@ magick composite -gravity SouthEast -geometry +10+10 \
   drivers/[driver]/assets/large.png
 ```
 
-## Validation
-
-Check all image paths and sizes:
-```bash
-node scripts/automation/VERIFY_AND_FIX_IMAGE_PATHS.js
-```
-
 ---
 
-**Maintainer**: Dylan (dlnraja)  
+**Maintainer**: evozong  
 **Last Updated**: 2025-10-13  
 **Version**: v2.15.85

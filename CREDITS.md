@@ -28,7 +28,8 @@
 - **blakadder/zigbee** - Zigbee device database
 
 ## Homey Community Forum Contributors
-- **dlnraja** - App author, primary maintainer, TITAN Protocol architect
+- **dlnraja** - Original fork author, primary maintainer through v9.0.626
+- **evozong** - Current maintainer of this fork (com.evozong.tuya.zigbee)
 - **Peter** - Issue #2090 (HOBEIAN water leak sensor), active device reporter
 - **JohanBendz** - Original Tuya Zigbee app author (com.tuya.zigbee), foundational patterns
 - **Community members** - All forum contributors who reported issues #2091, #5472, #388, #383, #420, #417 and requested device support
@@ -118,7 +119,7 @@
 - **firecrawl/firecrawl-mcp-server** (MIT) — scrape/search; used as budget-capped tier-2 fallback (FIRECRAWL_DAILY_MAX, free tier protected) and keyless MCP endpoint
 - **Exa** (via mcporter MCP) — free keyless semantic search channel
 - **yt-dlp** — media metadata channel (Agent Reach backend)
-- **homey-api / Athom Apps API** — build/crash statistics, delegation token flow (mapped in `docs/HOMEY_DEV_PORTAL_MAP.md`)
+- **homey-api / Athom Apps API** — build/crash statistics, delegation token flow
 - **Kimi Code CLI + WebBridge** — autonomous CI repair, portal cartography, forum operations
 
 ## Licenses (SPDX)
