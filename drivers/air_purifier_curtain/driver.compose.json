@@ -1,0 +1,157 @@
+{
+  "name": {
+    "en": "Air Purifier Curtain",
+    "nl": "Luchtzuiverende Gordijn",
+    "fr": "Rideau Purificateur d'Air",
+    "de": "Luftreiniger Vorhang",
+    "es": "Cortina Híbrida Purificadora de Aire"
+  },
+  "class": "windowcoverings",
+  "capabilities": [
+    "windowcoverings_state",
+    "windowcoverings_set",
+    "windowcoverings_tilt_set",
+    "measure_battery"
+  ],
+  "images": {
+    "small": "/drivers/curtain_motor_tilt/assets/images/small.png",
+    "large": "/drivers/curtain_motor_tilt/assets/images/large.png"
+  },
+  "platforms": [
+    "local"
+  ],
+  "energy": {
+    "batteries": [
+      "CR2450"
+    ]
+  },
+  "flow": {
+    "actions": [
+      {
+        "id": "air_purifier_curtain_curtain_calibrate",
+        "title": {
+          "en": "Calibrate curtain motor",
+          "nl": "Kalibreer gordijnmotor"
+        },
+        "hint": {
+          "en": "Run full open/close cycle for position calibration",
+          "nl": "Voer volledige open/sluit cyclus uit voor positie kalibratie"
+        }
+      },
+      {
+        "id": "air_purifier_curtain_curtain_reset_position",
+        "title": {
+          "en": "Reset position to 0%",
+          "nl": "Reset positie naar 0%"
+        },
+        "hint": {
+          "en": "Reset current position to fully closed",
+          "nl": "Reset huidige positie naar volledig gesloten"
+        }
+      },
+      {
+        "id": "air_purifier_curtain_curtain_hold",
+        "title": {
+          "en": "Hold curtain position",
+          "nl": "Gordijn positie vasthouden",
+          "fr": "Maintenir position rideau"
+        },
+        "hint": {
+          "en": "Stop curtain movement and hold at current position",
+          "nl": "Stop gordijn beweging en houd huidige positie vast"
+        }
+      },
+      {
+        "id": "air_purifier_curtain_curtain_open_partial",
+        "title": {
+          "en": "Open curtain partially",
+          "nl": "Gordijn gedeeltelijk openen",
+          "fr": "Ouvrir rideau partiellement"
+        },
+        "args": [
+          {
+            "type": "range",
+            "name": "position",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "label": "%",
+            "labelMultiplier": 1
+          }
+        ]
+      }
+    ],
+    "triggers": [],
+    "conditions": []
+  },
+  "maintenanceActions": [
+    {
+      "id": "ota_check",
+      "title": {
+        "en": "Check Zigbee OTA Update",
+        "fr": "Vérifier MàJ OTA",
+        "nl": "Controleer op OTA-updates"
+      }
+    },
+    {
+      "id": "tuya_revive",
+      "title": {
+        "en": "Tuya Revive (device recovery)",
+        "fr": "Tuya Revive (récupération appareil)",
+        "nl": "Tuya Revive (apparaatherstel)",
+        "de": "Tuya Revive (Gerätewiederherstellung)"
+      }
+    },
+    {
+      "id": "generate_issue_report",
+      "title": {
+        "en": "Generate support report (GitHub issue)",
+        "fr": "Générer rapport de support (issue GitHub)",
+        "nl": "Supportrapport genereren (GitHub issue)",
+        "de": "Supportbericht erstellen (GitHub Issue)"
+      }
+    }
+  ],
+  "settings": [],
+  "id": "air_purifier_curtain",
+  "version": "1.0.0",
+  "connectivity": [
+    "zigbee"
+  ],
+  "zigbee": {
+    "productId": [
+      "TS0601"
+    ],
+    "endpoints": {
+      "1": {
+        "clusters": [
+          0
+        ]
+      }
+    },
+    "manufacturerName": [
+      "_DEPRECATED_AIR_PURIFIER_HYBRID_DO_NOT_PAIR",
+      "_DEPRECATED_air_purifier_hybrid_do_not_pair",
+      "_deprecated_air_purifier_hybrid_do_not_pair"
+    ]
+  },
+  "metadata": {
+    "driver": {
+      "catchall": true,
+      "reason": "Fallback for unmatched curtain devices with PID: TS0601"
+    }
+  },
+  "capabilitiesOptions": {
+    "button.1": {
+      "title": {
+        "en": "Button 1",
+        "fr": "Bouton 1"
+      },
+      "maintenanceAction": true,
+      "getable": false,
+      "setable": false
+    }
+  },
+  "ui": {},
+  "deprecated": true
+}

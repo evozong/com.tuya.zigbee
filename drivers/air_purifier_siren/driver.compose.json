@@ -1,0 +1,98 @@
+{
+  "id": "air_purifier_siren",
+  "name": {
+    "en": "Air Purifier Siren",
+    "nl": "Luchtzuiveraar Sirene",
+    "fr": "Système de sirène purificateur d'air",
+    "de": "Luftreiniger Sirene",
+    "es": "Purificador de aire Sirena"
+  },
+  "class": "other",
+  "capabilities": [
+    "measure_temperature",
+    "measure_humidity",
+    "alarm_siren",
+    "alarm_motion"
+  ],
+  "capabilitiesOptions": {
+    "onoff": {
+      "greyout": false
+    },
+    "button.1": {
+      "title": {
+        "en": "Button 1",
+        "fr": "Bouton 1"
+      },
+      "maintenanceAction": true,
+      "getable": false,
+      "setable": false
+    }
+  },
+  "energy": {
+    "mains": true
+  },
+  "platforms": [
+    "local"
+  ],
+  "images": {
+    "small": "/drivers/air_purifier_siren/assets/images/small.png",
+    "large": "/drivers/air_purifier_siren/assets/images/large.png"
+  },
+  "maintenanceActions": [
+    {
+      "id": "ota_check",
+      "title": {
+        "en": "Check Zigbee OTA Update",
+        "fr": "Vérifier MàJ OTA",
+        "nl": "Controleer op OTA-updates"
+      }
+    },
+    {
+      "id": "tuya_revive",
+      "title": {
+        "en": "Tuya Revive (device recovery)",
+        "fr": "Tuya Revive (récupération appareil)",
+        "nl": "Tuya Revive (apparaatherstel)",
+        "de": "Tuya Revive (Gerätewiederherstellung)"
+      }
+    },
+    {
+      "id": "generate_issue_report",
+      "title": {
+        "en": "Generate support report (GitHub issue)",
+        "fr": "Générer rapport de support (issue GitHub)",
+        "nl": "Supportrapport genereren (GitHub issue)",
+        "de": "Supportbericht erstellen (GitHub Issue)"
+      }
+    }
+  ],
+  "flow": {
+    "triggers": [],
+    "conditions": [],
+    "actions": []
+  },
+  "settings": [],
+  "version": "1.0.0",
+  "connectivity": [
+    "zigbee"
+  ],
+  "zigbee": {
+    "productId": [
+      "TS0601"
+    ],
+    "endpoints": {
+      "1": {
+        "clusters": [
+          0
+        ]
+      }
+    },
+    "manufacturerName": [
+      "_DEPRECATED_AIR_PURIFIER_HYBRID_DO_NOT_PAIR",
+      "_DEPRECATED_air_purifier_hybrid_do_not_pair",
+      "_deprecated_air_purifier_hybrid_do_not_pair"
+    ]
+  },
+  "ui": {},
+  "deprecated": true
+}
