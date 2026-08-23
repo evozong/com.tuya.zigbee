@@ -1,7 +1,0 @@
-{
-  "updated": "2026-08-14T11:02:17.377Z",
-  "note": "Legacy bare ZigBeeDevice leftovers. P133: smartPlug_DinRail migrated; ir_blaster remains.",
-  "drivers": [
-    "ir_blaster"
-  ]
-}
