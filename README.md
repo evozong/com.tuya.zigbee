@@ -1,21 +1,19 @@
-# Universal Tuya for Homey
+# Tuyaniverse
 
 <!-- Manually maintained -->
 
-[![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fevozong%2Fcom.tuya.zigbee%2Fmaster%2Fapp.json&query=%24.version&label=version&color=blue)](https://homey.app/a/com.evozong.tuya.zigbee/)
-[![Drivers](https://img.shields.io/badge/drivers-431-brightgreen)](https://homey.app/a/com.evozong.tuya.zigbee/)
-[![Fingerprints](https://img.shields.io/badge/fingerprints-4,353%20unique-green)](https://homey.app/a/com.evozong.tuya.zigbee/)
+[![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fevozong%2Fcom.tuya.zigbee%2Fmain%2Fapp.json&query=%24.version&label=version&color=blue)](https://homey.app/a/com.evozong.tuya.zigbee/)
 [![SDK](https://img.shields.io/badge/SDK-3-orange)](https://apps.developer.homey.app/)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-Local Zigbee support for Tuya (and white-label) devices on Homey Pro. Switches, sensors, lights, thermostats, covers, valves — **431 drivers**, **4,353 unique fingerprints**. No cloud required.
+Local Zigbee control for Tuya (and white-label) devices on Homey Pro — switches, sensors,
+lights, thermostats, covers, valves. No cloud required.
 
 **What it does:**
 - Talks to devices on your Homey Zigbee mesh (Tuya DP `0xEF00` and standard ZCL)
 - Case-insensitive fingerprint matching so pairing is reliable across OEM variants
 - Battery curves by chemistry (no linear `%` guesses)
-- Flow cards for physical buttons, sensors, and actuators (EN, FR, NL, DE)
-- Optional native Zigbee OTA for 5 drivers (Homey v13.2.0+)
+- Flow cards for physical buttons, sensors, and actuators
 
 ---
 
@@ -23,107 +21,16 @@ Local Zigbee support for Tuya (and white-label) devices on Homey Pro. Switches, 
 
 | Method | Link |
 |--------|------|
-| **Homey App Store** | [Install from Homey App Store](https://homey.app/a/com.tuya.zigbee/) |
 | **Test Version** | [Install Test Version](https://homey.app/a/com.evozong.tuya.zigbee/test/) |
-| **GitHub Releases** | [View Releases](https://github.com/evozong/com.tuya.zigbee/releases) |
+| **From source** | `git clone` this repo, then `homey app install` |
 
 ---
 
-## Statistics
-
-| Metric | Value |
-|--------|-------|
-| **App Version** | v9.0.626 |
-| **Drivers** | 431 (381 Zigbee + 50 WiFi) |
-| **Unique Fingerprints** | 4,353 |
-| **Pairing Variants** | 16,515 (4 case combos per fingerprint) |
-| **Unique Product IDs** | 577 |
-| **Flow Cards** | 5,178 |
-| **Unique Capabilities** | 170 |
-| **Native OTA Drivers** | 5 |
-| **Test Suites** | 121 files |
-| **SVG Icons** | 731 |
-| **Languages** | EN, FR, NL, DE |
-| **SDK / Homey** | 3 / >= 12.2.0 |
-| **Last Updated** | 2026-08-22 |
-
-### Top 20 Drivers by Fingerprint Count
-
-| # | Driver | Fingerprints |
-|---|--------|-------------|
-| 1 | `climate_sensor` | 2,463 |
-| 2 | `switch_1gang` | 1,764 |
-| 3 | `presence_sensor_radar` | 722 |
-| 4 | `radiator_valve` | 599 |
-| 5 | `button_wireless_2` | 578 |
-| 6 | `wall_dimmer_tuya` | 496 |
-| 7 | `generic_tuya` | 420 |
-| 8 | `device_radiator_valve` | 380 |
-| 9 | `curtain_motor` | 318 |
-| 10 | `switch_4gang` | 272 |
-| 11 | `switch_2gang` | 238 |
-| 12 | `switch_3gang` | 212 |
-| 13 | `motion_sensor` | 209 |
-| 14 | `diy_custom_zigbee` | 206 |
-| 15 | `thermostat_tuya_dp` | 192 |
-| 16 | `soil_sensor` | 191 |
-| 17 | `sensor_contact_zigbee` | 186 |
-| 18 | `water_leak_sensor_tuya` | 182 |
-| 19 | `usb_dongle_triple` | 176 |
-| 20 | `contact_sensor` | 153 |
-
-### Drivers by Device Class
-
-| Class | Count |
-|-------|-------|
-| socket | 117 |
-| sensor | 108 |
-| light | 60 |
-| other | 30 |
-| button | 26 |
-| thermostat | 26 |
-| remote | 18 |
-| fan | 13 |
-| windowcoverings | 11 |
-| lock | 5 |
-| doorbell | 4 |
-| garagedoor | 4 |
-| heater | 4 |
-| curtain | 2 |
-| camera | 1 |
-| vacuumcleaner | 1 |
-| speaker | 1 |
-
----
-
-## Latest Updates
-
-<!-- CHANGELOG_START - Auto-updated from .homeychangelog.json -->
-
-| Version | Changes |
-|---------|---------|
-| **v9.0.626** | Docs cartography for dual App IDs; reliability carry-forward from 9.0.620. |
-| **v9.0.625** | Docs cartography for dual App IDs; reliability carry-forward from 9.0.620. |
-| **v9.0.624** | Docs cartography for dual App IDs; reliability carry-forward from 9.0.620. |
-| **v9.0.623** | Docs cartography for dual App IDs; reliability carry-forward from 9.0.620. |
-| **v9.0.622** | Docs cartography for dual App IDs; reliability carry-forward from 9.0.620. |
-| **v9.0.621** | P2203 IAS already-enrolled bind + water EF00 skip + FP hygiene. |
-| **v9.0.620** | P2203 IAS already-enrolled bind + water EF00 skip + FP hygiene. |
-| **v9.0.619** | P2203 IAS already-enrolled bind + water EF00 skip + FP hygiene. |
-| **v9.0.618** | P2203 IAS already-enrolled bind + water EF00 skip + FP hygiene. |
-| **v9.0.617** | P2203: IAS already-enrolled bind + IAS-only water EF00 skip; FP hygiene 2putqrmw. |
-| **v9.0.616** | P2203 hygiene: strip plug mfr 2putqrmw from button_wireless_2 (FP collision); version sync. |
-| **v9.0.615** | P2203: re-bind IAS Zone when already enrolled (Peter water/contact after app restart); skip EF00 Tuya mirror on IAS-only water sensors; s… |
-
-<!-- CHANGELOG_END -->
-
----
-
-## Key Features
+## Key features
 
 ### Pairing & recognition
 - Fingerprints stored in multiple case forms (Homey core matching is case-sensitive)
-- Runtime caseless matcher + Sacred Couple discipline (`manufacturerName` + `productId`)
+- Runtime caseless matcher + `manufacturerName` + `productId` pairing discipline
 
 ### Buttons
 - Physical and virtual presses with debounce / anti-spam
@@ -132,24 +39,18 @@ Local Zigbee support for Tuya (and white-label) devices on Homey Pro. Switches, 
 ### Battery
 - Non-linear curves by chemistry — no fabricated percentages
 
-### Extras (master / Test channel)
-- Motion lighting helpers, circadian ramps, scene tools where enabled
-- Optional WiFi local-first for a subset of Tuya LAN devices
-
 ---
 
-## Documentation
-
-| Doc | Content |
-|-----|---------|
-| [docs/knowledge/DEVICE_TRUTH.md](docs/knowledge/DEVICE_TRUTH.md) | Per-driver device notes |
-| [CHANGELOG.md](CHANGELOG.md) | Full changelog |
-
-## Community & Support
+## Community & support
 
 - **Issues**: [GitHub Issues](https://github.com/evozong/com.tuya.zigbee/issues)
-- **Forum**: not yet established for this fork
 
-## License
+## License & attribution
 
-MIT — see [LICENSE](LICENSE). Fingerprint / DP facts cross-checked against public Zigbee sources; app code is this project's.
+MIT — see [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+Forked from [dlnraja/com.tuya.zigbee](https://github.com/dlnraja/com.tuya.zigbee) v9.0.626,
+which is itself a fork of the original
+[JohanBendz/com.tuya.zigbee](https://github.com/JohanBendz/com.tuya.zigbee).
+Fingerprint and datapoint facts are cross-checked against public Zigbee sources
+(Zigbee2MQTT, ZHA, deCONZ); app code is this project's.

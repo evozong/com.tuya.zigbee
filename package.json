@@ -1,7 +1,7 @@
 {
   "name": "com.evozong.tuya.zigbee",
-  "version": "9.0.626",
-  "description": "Tuya Unified Zigbee - Local-first control with AI automation",
+  "version": "1.0.0",
+  "description": "Tuyaniverse - local Zigbee control for Tuya devices on Homey Pro",
   "main": "app.js",
   "scripts": {
     "build": "homey app build",
@@ -35,9 +35,6 @@
     "zigbee",
     "tuya",
     "local-first",
-    "automation",
-    "ai-powered",
-    "dp-engine",
     "smart-home"
   ],
   "author": "evozong",
