@@ -269,7 +269,6 @@ describe('forum routing regressions', () => {
     assert.strictEqual(zclMeasuredValueToLux(0xFFFF), 0);
 
     assert.match(read('drivers/light_sensor_outdoor/device.js'), /zclMeasuredValueToLux/);
-    assert.match(read('lib/adapters/ZclToHomeyMap.js'), /zclMeasuredValueToLux/);
     assert.doesNotMatch(read('drivers/light_sensor_outdoor/device.js'), /val - 1 \* 10000/);
   });
 

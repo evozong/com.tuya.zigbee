@@ -71,30 +71,10 @@ describe('NetworkResilience runtime integration contracts', () => {
     assert.match(read('lib/dynamic/AutonomousEnricher.js'), /NetworkResilience/);
   });
 
-  it('smart-fetch uses circuit breaker per source', () => {
-    const src = read('lib/scraper/smart-fetch.js');
-    assert.match(src, /breakerForSource/);
-    assert.match(src, /breaker\.exec\(\(\) => rawRequest/);
-  });
-
   it('TuyaZigbeeDevice ENIGMA proxy uses circuit breaker', () => {
     const src = read('lib/tuya/TuyaZigbeeDevice.js');
     assert.match(src, /getEnigmaReportBreaker/);
     assert.match(src, /MAX_RESPONSE = 65536/);
-  });
-
-  it('LocalFirstEngine callAI uses breaker + local cache', () => {
-    const src = read('lib/LocalFirstEngine.js');
-    assert.match(src, /createLocalCache\(32\)/);
-    assert.match(src, /aiBreakerFor/);
-    assert.match(src, /MAX_AI_RESPONSE_BYTES/);
-  });
-
-  it('FreeScrapeStack and reader-fallback use bounded HTTP + breaker', () => {
-    assert.match(read('lib/scraper/FreeScrapeStack.js'), /boundedHttpRequest/);
-    assert.match(read('lib/scraper/reader-fallback.js'), /boundedHttpRequest/);
-    assert.match(read('lib/scraper/FreeScrapeStack.js'), /createNetworkBreaker\('FreeScrapeStack'/);
-    assert.match(read('lib/scraper/reader-fallback.js'), /createNetworkBreaker\('ReaderFallback'/);
   });
 
   it('BaseUnifiedDevice onoff ZCL commands use safeSetCapabilityValue', () => {

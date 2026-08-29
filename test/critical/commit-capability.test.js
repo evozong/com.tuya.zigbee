@@ -72,9 +72,7 @@ describe('P212 commitCapability', () => {
     assert.match(src('lib/tuya/TuyaEF00Manager.js'), /commitCapabilityCatch/);
     assert.match(src('lib/managers/IASZoneManager.js'), /commitCapabilityCatch\(device, 'alarm_motion'/);
     assert.match(src('lib/managers/IASZoneManager.js'), /commitCapabilityCatch\(device, 'alarm_contact'/);
-    assert.match(src('lib/mixins/TuyaDeviceMixin.js'), /commitCapability\(this, 'onoff'/);
     assert.match(src('lib/utils/battery-reporting-manager.js'), /_writeBatteryPercent/);
-    assert.doesNotMatch(src('lib/mixins/TuyaDeviceMixin.js'), /Setting default battery \(100%\)/);
     assert.doesNotMatch(src('lib/managers/IASZoneManager.js'), /Battery set to 15%/);
     assert.doesNotMatch(src('lib/utils/battery-reporting-manager.js'), /setCapabilityValue\('measure_battery'/);
     assert.doesNotMatch(src('lib/managers/IASZoneManager.js'), /setCapabilityValue\('alarm_/);

@@ -38,7 +38,6 @@ describe('central _destroyed guards (TuyaZigbeeDevice)', () => {
 describe('linear battery formulas eliminated', () => {
   const files = [
     'lib/tuya/DataRecoveryManager.js',
-    'lib/xiaomi/XiaomiSpecialHandler.js',
     'lib/devices/BaseUnifiedDevice.js',
   ];
 

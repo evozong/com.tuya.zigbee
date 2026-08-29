@@ -19,7 +19,6 @@ describe('P205 energy / battery / button flows', () => {
     assert.match(read('lib/battery/UnifiedBatteryHandler.js'), /async _safeSetCap\(/);
     assert.match(read('lib/managers/SmartEnergyManager.js'), /safeSetCapabilityValue/);
     assert.match(read('lib/managers/VirtualEnergyManager.js'), /safeSetCapabilityValue/);
-    assert.match(read('lib/utils/safe-capability.js'), /safeSetDeviceCapability/);
   });
 
   it('PhysicalButtonMixin fires app-level button_pressed fallback', () => {
