@@ -363,6 +363,11 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
     this.log(`[RADAR] 📊 Unknown DP${dpId} [type=${dpType}] = ${value}`);
   }
 
+  async _triggerPresenceFlows(detected) {
+    const cardId = detected ? 'presence_sensor_radar_presence_detected' : 'presence_sensor_radar_presence_cleared';
+    try { await this.homey.flow.getDeviceTriggerCard(cardId).trigger(this, {}).catch(() => {}); } catch (e) {}
+  }
+
   /**
    * Handle DPs defined in the SENSOR_CONFIGS
    */
@@ -395,8 +400,11 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
       }
 
       if (presence !== null) {
+        const changed = this.getCapabilityValue('alarm_human') !== presence;
         this.safeSetCapabilityValue('alarm_human', presence).catch(() => {});
-        return this.safeSetCapabilityValue('alarm_motion', presence).catch(() => {});
+        this.safeSetCapabilityValue('alarm_motion', presence).catch(() => {});
+        if (changed) this._triggerPresenceFlows(presence);
+        return;
       }
       return;
     }

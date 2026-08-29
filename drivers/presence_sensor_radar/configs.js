@@ -231,7 +231,7 @@ const SENSOR_CONFIGS = {
       107: { cap: null, setting: 'illuminance_interval', min: 1, max: 720 },
       // Best-effort extra DPs (not in Z2M, but observed in some firmware variants)
       3: { cap: 'measure_temperature', smartDivisor: true },
-      4: { cap: 'measure_humidity', multiplier: 10 },
+      4: { cap: 'measure_humidity', divisor: 1 },
       9: { cap: 'measure_luminance', type: 'lux_direct' },
       10: { cap: 'measure_battery', divisor: 1 },
       11: { cap: null, setting: 'motion_detection_sensitivity', min: 0, max: 19 },
