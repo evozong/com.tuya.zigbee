@@ -1,0 +1,143 @@
+{
+  "id": "dimmer_knob_scene_switch",
+  "name": {
+    "en": "Dimmer Knob Switch with Scene Buttons",
+    "fr": "Variateur à Bouton Rotatif avec Boutons de Scène",
+    "nl": "Dimmer Draaiknopschakelaar met Scèneknoppen",
+    "de": "Dimmer-Drehknopfschalter mit Szenentasten"
+  },
+  "class": "light",
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "zigbee"
+  ],
+  "capabilities": [
+    "onoff",
+    "dim",
+    "light_temperature",
+    "onoff.gang2",
+    "onoff.gang3",
+    "power_on_behavior",
+    "button.1",
+    "button.2"
+  ],
+  "capabilitiesOptions": {
+    "onoff.gang2": {
+      "title": {
+        "en": "Scene Switch 1",
+        "fr": "Bouton de Scène 1",
+        "nl": "Scèneknop 1",
+        "de": "Szenentaste 1"
+      }
+    },
+    "onoff.gang3": {
+      "title": {
+        "en": "Scene Switch 2",
+        "fr": "Bouton de Scène 2",
+        "nl": "Scèneknop 2",
+        "de": "Szenentaste 2"
+      }
+    },
+    "button.1": {
+      "title": {
+        "en": "Scene Button 1",
+        "fr": "Bouton de Scène 1"
+      },
+      "maintenanceAction": true,
+      "getable": false,
+      "setable": false
+    },
+    "button.2": {
+      "title": {
+        "en": "Scene Button 2",
+        "fr": "Bouton de Scène 2"
+      },
+      "maintenanceAction": true,
+      "getable": false,
+      "setable": false
+    }
+  },
+  "images": {
+    "small": "/drivers/dimmer_knob_scene_switch/assets/images/small.png",
+    "large": "/drivers/dimmer_knob_scene_switch/assets/images/large.png",
+    "xlarge": "/drivers/dimmer_knob_scene_switch/assets/images/xlarge.png"
+  },
+  "zigbee": {
+    "manufacturerName": [
+      "_TZE284_tgeqdjgk",
+      "_TZE200_tgeqdjgk"
+    ],
+    "productId": [
+      "TS0601"
+    ],
+    "endpoints": {
+      "1": {
+        "clusters": [
+          0,
+          4,
+          5,
+          61184
+        ]
+      }
+    },
+    "learnmode": {
+      "image": "/drivers/dimmer_knob_scene_switch/assets/icon.svg",
+      "instruction": {
+        "en": "Press and hold any button for 5 seconds until the LED flashes.",
+        "fr": "Appuyez et maintenez n'importe quel bouton pendant 5 secondes jusqu'à ce que la LED clignote."
+      }
+    }
+  },
+  "settings": [
+    {
+      "id": "switch_mode_l1",
+      "type": "dropdown",
+      "label": {
+        "en": "Bottom-left button mode",
+        "fr": "Mode du bouton inférieur gauche"
+      },
+      "hint": {
+        "en": "Whether the bottom-left scene button switches its own relay load, or only sends a scene trigger.",
+        "fr": "Indique si le bouton de scène inférieur gauche commute sa propre charge, ou envoie uniquement un déclencheur de scène."
+      },
+      "value": "relay",
+      "values": [
+        { "id": "relay", "label": { "en": "Relay (switches load)", "fr": "Relais (commute la charge)" } },
+        { "id": "scene", "label": { "en": "Scene only", "fr": "Scène uniquement" } }
+      ]
+    },
+    {
+      "id": "switch_mode_l2",
+      "type": "dropdown",
+      "label": {
+        "en": "Bottom-right button mode",
+        "fr": "Mode du bouton inférieur droit"
+      },
+      "hint": {
+        "en": "Whether the bottom-right scene button switches its own relay load, or only sends a scene trigger.",
+        "fr": "Indique si le bouton de scène inférieur droit commute sa propre charge, ou envoie uniquement un déclencheur de scène."
+      },
+      "value": "relay",
+      "values": [
+        { "id": "relay", "label": { "en": "Relay (switches load)", "fr": "Relais (commute la charge)" } },
+        { "id": "scene", "label": { "en": "Scene only", "fr": "Scène uniquement" } }
+      ]
+    }
+  ],
+  "pair": [
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ],
+  "version": "1.0.0"
+}

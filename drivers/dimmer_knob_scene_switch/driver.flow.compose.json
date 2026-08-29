@@ -1,0 +1,84 @@
+{
+  "triggers": [
+    {
+      "id": "dimmer_knob_scene_switch_button_pressed",
+      "title": {
+        "en": "Scene button pressed",
+        "fr": "Bouton de scène appuyé",
+        "nl": "Scèneknop ingedrukt",
+        "de": "Szenentaste gedrückt"
+      },
+      "args": [
+        {
+          "name": "button",
+          "type": "dropdown",
+          "title": {
+            "en": "Button",
+            "fr": "Bouton",
+            "nl": "Knop",
+            "de": "Taste"
+          },
+          "values": [
+            { "id": "1", "title": { "en": "Bottom-left" } },
+            { "id": "2", "title": { "en": "Bottom-right" } }
+          ]
+        },
+        {
+          "name": "press",
+          "type": "dropdown",
+          "title": {
+            "en": "Press type",
+            "fr": "Type d'appui"
+          },
+          "values": [
+            { "id": "single", "title": { "en": "Single" } },
+            { "id": "double", "title": { "en": "Double" } },
+            { "id": "long", "title": { "en": "Long" } }
+          ]
+        }
+      ],
+      "tokens": [
+        {
+          "name": "button",
+          "type": "string",
+          "title": { "en": "Button" },
+          "example": "1"
+        },
+        {
+          "name": "press",
+          "type": "string",
+          "title": { "en": "Press type" },
+          "example": "single"
+        }
+      ],
+      "titleFormatted": {
+        "en": "Scene button [[button]] pressed ([[press]])",
+        "fr": "Bouton de scène [[button]] appuyé ([[press]])"
+      }
+    },
+    {
+      "id": "dimmer_knob_scene_switch_color_temperature_changed",
+      "title": {
+        "en": "Color temperature changed",
+        "fr": "Température de couleur changée",
+        "nl": "Kleurtemperatuur gewijzigd",
+        "de": "Farbtemperatur geändert"
+      },
+      "tokens": [
+        {
+          "name": "color_temperature",
+          "type": "number",
+          "title": {
+            "en": "Color temperature (0=cold, 1=warm)",
+            "fr": "Température de couleur (0=froid, 1=chaud)"
+          },
+          "example": 0.5
+        }
+      ],
+      "titleFormatted": {
+        "en": "Color temperature changed to [[color_temperature]]",
+        "fr": "Température de couleur changée à [[color_temperature]]"
+      }
+    }
+  ]
+}

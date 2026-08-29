@@ -14550,6 +14550,127 @@
         ]
       },
       {
+        "id": "dimmer_knob_scene_switch_button_pressed",
+        "title": {
+          "en": "Scene button pressed",
+          "fr": "Bouton de scène appuyé",
+          "nl": "Scèneknop ingedrukt",
+          "de": "Szenentaste gedrückt"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=dimmer_knob_scene_switch"
+          },
+          {
+            "name": "button",
+            "type": "dropdown",
+            "title": {
+              "en": "Button",
+              "fr": "Bouton",
+              "nl": "Knop",
+              "de": "Taste"
+            },
+            "values": [
+              {
+                "id": "1",
+                "title": {
+                  "en": "Bottom-left"
+                }
+              },
+              {
+                "id": "2",
+                "title": {
+                  "en": "Bottom-right"
+                }
+              }
+            ]
+          },
+          {
+            "name": "press",
+            "type": "dropdown",
+            "title": {
+              "en": "Press type",
+              "fr": "Type d'appui"
+            },
+            "values": [
+              {
+                "id": "single",
+                "title": {
+                  "en": "Single"
+                }
+              },
+              {
+                "id": "double",
+                "title": {
+                  "en": "Double"
+                }
+              },
+              {
+                "id": "long",
+                "title": {
+                  "en": "Long"
+                }
+              }
+            ]
+          }
+        ],
+        "tokens": [
+          {
+            "name": "button",
+            "type": "string",
+            "title": {
+              "en": "Button"
+            },
+            "example": "1"
+          },
+          {
+            "name": "press",
+            "type": "string",
+            "title": {
+              "en": "Press type"
+            },
+            "example": "single"
+          }
+        ],
+        "titleFormatted": {
+          "en": "Scene button [[button]] pressed ([[press]])",
+          "fr": "Bouton de scène [[button]] appuyé ([[press]])"
+        }
+      },
+      {
+        "id": "dimmer_knob_scene_switch_color_temperature_changed",
+        "title": {
+          "en": "Color temperature changed",
+          "fr": "Température de couleur changée",
+          "nl": "Kleurtemperatuur gewijzigd",
+          "de": "Farbtemperatur geändert"
+        },
+        "tokens": [
+          {
+            "name": "color_temperature",
+            "type": "number",
+            "title": {
+              "en": "Color temperature (0=cold, 1=warm)",
+              "fr": "Température de couleur (0=froid, 1=chaud)"
+            },
+            "example": 0.5
+          }
+        ],
+        "titleFormatted": {
+          "en": "Color temperature changed to [[color_temperature]]",
+          "fr": "Température de couleur changée à [[color_temperature]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=dimmer_knob_scene_switch"
+          }
+        ]
+      },
+      {
         "id": "dimmer_ts110e_turned_on",
         "title": {
           "en": "Turned on",
@@ -109825,6 +109946,173 @@
       }
     },
     {
+      "id": "dimmer_knob_scene_switch",
+      "name": {
+        "en": "Dimmer Knob Switch with Scene Buttons",
+        "fr": "Variateur à Bouton Rotatif avec Boutons de Scène",
+        "nl": "Dimmer Draaiknopschakelaar met Scèneknoppen",
+        "de": "Dimmer-Drehknopfschalter mit Szenentasten"
+      },
+      "class": "light",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zigbee"
+      ],
+      "capabilities": [
+        "onoff",
+        "dim",
+        "light_temperature",
+        "onoff.gang2",
+        "onoff.gang3",
+        "power_on_behavior",
+        "button.1",
+        "button.2"
+      ],
+      "capabilitiesOptions": {
+        "onoff.gang2": {
+          "title": {
+            "en": "Scene Switch 1",
+            "fr": "Bouton de Scène 1",
+            "nl": "Scèneknop 1",
+            "de": "Szenentaste 1"
+          }
+        },
+        "onoff.gang3": {
+          "title": {
+            "en": "Scene Switch 2",
+            "fr": "Bouton de Scène 2",
+            "nl": "Scèneknop 2",
+            "de": "Szenentaste 2"
+          }
+        },
+        "button.1": {
+          "title": {
+            "en": "Scene Button 1",
+            "fr": "Bouton de Scène 1"
+          },
+          "maintenanceAction": true,
+          "getable": false,
+          "setable": false
+        },
+        "button.2": {
+          "title": {
+            "en": "Scene Button 2",
+            "fr": "Bouton de Scène 2"
+          },
+          "maintenanceAction": true,
+          "getable": false,
+          "setable": false
+        }
+      },
+      "images": {
+        "small": "/drivers/dimmer_knob_scene_switch/assets/images/small.png",
+        "large": "/drivers/dimmer_knob_scene_switch/assets/images/large.png",
+        "xlarge": "/drivers/dimmer_knob_scene_switch/assets/images/xlarge.png"
+      },
+      "zigbee": {
+        "manufacturerName": [
+          "_TZE284_tgeqdjgk",
+          "_TZE200_tgeqdjgk"
+        ],
+        "productId": [
+          "TS0601"
+        ],
+        "endpoints": {
+          "1": {
+            "clusters": [
+              0,
+              4,
+              5,
+              61184
+            ]
+          }
+        },
+        "learnmode": {
+          "image": "/drivers/dimmer_knob_scene_switch/assets/icon.svg",
+          "instruction": {
+            "en": "Press and hold any button for 5 seconds until the LED flashes.",
+            "fr": "Appuyez et maintenez n'importe quel bouton pendant 5 secondes jusqu'à ce que la LED clignote."
+          }
+        }
+      },
+      "settings": [
+        {
+          "id": "switch_mode_l1",
+          "type": "dropdown",
+          "label": {
+            "en": "Bottom-left button mode",
+            "fr": "Mode du bouton inférieur gauche"
+          },
+          "hint": {
+            "en": "Whether the bottom-left scene button switches its own relay load, or only sends a scene trigger.",
+            "fr": "Indique si le bouton de scène inférieur gauche commute sa propre charge, ou envoie uniquement un déclencheur de scène."
+          },
+          "value": "relay",
+          "values": [
+            {
+              "id": "relay",
+              "label": {
+                "en": "Relay (switches load)",
+                "fr": "Relais (commute la charge)"
+              }
+            },
+            {
+              "id": "scene",
+              "label": {
+                "en": "Scene only",
+                "fr": "Scène uniquement"
+              }
+            }
+          ]
+        },
+        {
+          "id": "switch_mode_l2",
+          "type": "dropdown",
+          "label": {
+            "en": "Bottom-right button mode",
+            "fr": "Mode du bouton inférieur droit"
+          },
+          "hint": {
+            "en": "Whether the bottom-right scene button switches its own relay load, or only sends a scene trigger.",
+            "fr": "Indique si le bouton de scène inférieur droit commute sa propre charge, ou envoie uniquement un déclencheur de scène."
+          },
+          "value": "relay",
+          "values": [
+            {
+              "id": "relay",
+              "label": {
+                "en": "Relay (switches load)",
+                "fr": "Relais (commute la charge)"
+              }
+            },
+            {
+              "id": "scene",
+              "label": {
+                "en": "Scene only",
+                "fr": "Scène uniquement"
+              }
+            }
+          ]
+        }
+      ],
+      "pair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "version": "1.0.0"
+    },
+    {
       "id": "dimmer_ts110e",
       "name": {
         "en": "Tuya Dimmer Module TS110E",
@@ -150219,7 +150507,6 @@
           "_TZE200_nvxorhcj",
           "_TZE200_ol5jlkkr",
           "_TZE200_swlgvdlh",
-          "_TZE200_tgeqdjgk",
           "_TZE200_yjryxpot",
           "_TZE200_zxxfv8wi",
           "_TZE204_3T91NB6K",
@@ -150284,7 +150571,6 @@
           "_TZE284_XNWXMJ8Z",
           "_TZE284_g1enhdsi",
           "_TZE284_gaj531w3",
-          "_TZE284_tgeqdjgk",
           "_TZE3000_PFC7I3KT",
           "_tz3000_sgb0xhwn",
           "_tz3000_v8gtiaed",
@@ -150726,8 +151012,6 @@
           "_tze200_ol5jlkkr",
           "_TZE200_SWLGVDLH",
           "_tze200_swlgvdlh",
-          "_TZE200_TGEQDJGK",
-          "_tze200_tgeqdjgk",
           "_TZE200_YJRYXPOT",
           "_tze200_yjryxpot",
           "_TZE200_ZXXFV8WI",
@@ -150805,8 +151089,6 @@
           "_tze284_g1enhdsi",
           "_TZE284_GAJ531W3",
           "_tze284_gaj531w3",
-          "_TZE284_TGEQDJGK",
-          "_tze284_tgeqdjgk",
           "_tze3000_pfc7i3kt",
           "_TZ3000_SGB0XHWN",
           "_TZ3000_V8GTIAED",
@@ -151498,7 +151780,6 @@
           "_tze200_NVXORHCJ",
           "_tze200_OL5JLKKR",
           "_tze200_SWLGVDLH",
-          "_tze200_TGEQDJGK",
           "_tze200_YJRYXPOT",
           "_tze200_ZXXFV8WI",
           "_tze204_3T91NB6K",
@@ -151555,7 +151836,6 @@
           "_tze284_XNWXMJ8Z",
           "_tze284_G1ENHDSI",
           "_tze284_GAJ531W3",
-          "_tze284_TGEQDJGK",
           "_tze3000_PFC7I3KT",
           "_tz3000_SGB0XHWN",
           "_tz3000_V8GTIAED",
