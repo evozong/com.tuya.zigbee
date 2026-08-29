@@ -527,8 +527,8 @@
     }
   ],
   "images": {
-    "small": "/drivers/climate_sensor/assets/images/small.png",
-    "large": "/drivers/climate_sensor/assets/images/large.png"
+    "small": "/drivers/sensor_climate_temphumidsensor/assets/images/small.png",
+    "large": "/drivers/sensor_climate_temphumidsensor/assets/images/large.png"
   },
   "platforms": [
     "local"

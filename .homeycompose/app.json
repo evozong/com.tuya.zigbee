@@ -6,16 +6,10 @@
     "local"
   ],
   "name": {
-    "en": "Universal Tuya",
-    "nl": "Universal Tuya",
-    "de": "Universal Tuya",
-    "fr": "Universal Tuya"
+    "en": "Tuya Universe"
   },
   "description": {
-    "en": "Local Zigbee control for Tuya devices on Homey Pro — switches, sensors, lights, thermostats and covers.",
-    "nl": "Lokale Zigbee-bediening voor Tuya-apparaten op Homey Pro.",
-    "de": "Lokale Zigbee-Steuerung fuer Tuya-Geraete auf Homey Pro.",
-    "fr": "Controle Zigbee local pour appareils Tuya sur Homey Pro."
+    "en": "Local Zigbee control for Tuya devices on Homey Pro"
   },
   "tags": {
     "en": [
@@ -24,38 +18,6 @@
       "local",
       "switch",
       "sensor",
-      "thermostat",
-      "curtain",
-      "homey"
-    ],
-    "nl": [
-      "tuya",
-      "zigbee",
-      "lokaal",
-      "schakelaar",
-      "sensor",
-      "thermostaat",
-      "gordijn",
-      "homey"
-    ],
-    "de": [
-      "tuya",
-      "zigbee",
-      "lokal",
-      "schalter",
-      "sensor",
-      "thermostat",
-      "vorhang",
-      "homey"
-    ],
-    "fr": [
-      "tuya",
-      "zigbee",
-      "local",
-      "interrupteur",
-      "capteur",
-      "thermostat",
-      "volet",
       "homey"
     ]
   },

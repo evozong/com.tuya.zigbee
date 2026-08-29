@@ -224,8 +224,8 @@
     }
   ],
   "images": {
-    "small": "/drivers/soil_sensor/assets/images/small.png",
-    "large": "/drivers/soil_sensor/assets/images/large.png"
+    "small": "/drivers/sensor_lcdtemphumidsensor_soil/assets/images/small.png",
+    "large": "/drivers/sensor_lcdtemphumidsensor_soil/assets/images/large.png"
   },
   "platforms": [
     "local"
