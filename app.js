@@ -103,7 +103,6 @@ try {
   };
 }
 
-const TuyaUDPDiscovery = require('./lib/tuya-local/TuyaUDPDiscovery');
 const SessionManager = require('./lib/session/SessionManager');
 const HealthMonitor = require('./lib/health/HealthMonitor');
 const SanityFilter = require('./lib/filter/SanityFilter');
@@ -133,7 +132,6 @@ class TuyaUnifiedZigbeeApp extends Homey.App {
   suggestionEngine = null;
   otaManager = null;
   quirksDatabase = null;
-  _tuyaUDPDiscovery = null;
   developerDebugMode = false;
   experimentalSmartAdapt = false;
 
@@ -305,13 +303,6 @@ class TuyaUnifiedZigbeeApp extends Homey.App {
       this.quirksDatabase = QuirksDatabase;
       this.log('✅ Quirks Database initialized');
     } catch (err) { this.error('⚠️ Quirks failed:', err.message); }
-
-    try {
-      this._tuyaUDPDiscovery = new TuyaUDPDiscovery({ log: this.log.bind(this) });
-      this.log('⏭️ Tuya WiFi UDP discovery deferred (Zigbee devices start first)');
-    } catch (err) {
-      this.log('⚠️ Tuya UDP Discovery init failed (non-critical):', err.message);
-    }
 
     try {
       this.sessionManager = new SessionManager();
@@ -491,38 +482,8 @@ class TuyaUnifiedZigbeeApp extends Homey.App {
       try {
         await this.initializeInsights();
       } catch (err) { this.error('⚠️ Insights failed:', err.message); }
-
-      try {
-        if (this._tuyaUDPDiscovery && typeof this._tuyaUDPDiscovery.start === 'function') {
-          const updateDeviceIP = async (info) => {
-            try {
-              const drivers = Object.values(this.homey.drivers.getDrivers());
-              for (const driver of drivers) {
-                const devices = driver.getDevices() || [];
-                for (const device of devices) {
-                  const settings = device.getSettings();
-                  if (settings && settings.device_id === info.deviceId) {
-                    if (settings.ip_address !== info.ip) {
-                      this.log(`🔄 [SMART-HEAL] IP change: ${settings.ip_address} -> ${info.ip}`);
-                      await device.setSettings({ ip_address: info.ip }).catch((e) => this.error('[SMART-HEAL] Settings update failed', e));
-                    }
-                  }
-                }
-              }
-            } catch (err) {
-              this.error('[SMART-HEAL] Error updating IP:', err.message);
-            }
-          };
-          this._tuyaUDPDiscovery.on('device-updated', updateDeviceIP);
-          this._tuyaUDPDiscovery.on('device-found', updateDeviceIP);
-          await this._tuyaUDPDiscovery.start();
-          this.log('✅ Tuya WiFi UDP Discovery started (ports 6666/6667/6668/7000)');
-        }
-      } catch (err) {
-        this.log('⚠️ Tuya UDP Discovery failed (non-critical):', err.message);
-      }
     } else {
-      this.log('⏭️ Skipping catalog/UDP/analytics — heap still high');
+      this.log('⏭️ Skipping catalog/analytics — heap still high');
     }
 
     try {
@@ -1171,7 +1132,6 @@ class TuyaUnifiedZigbeeApp extends Homey.App {
         this._heavyInitTimer = null;
       }
     } catch (e) {}
-    try { if (this._tuyaUDPDiscovery) { await this._tuyaUDPDiscovery.stop(); this._tuyaUDPDiscovery = null; } } catch (e) {}
     try { if (this.analytics?.destroy) { this.analytics.destroy(); this.analytics = null; } } catch (e) {}
     try { if (this.healthMonitor?.destroy) { this.healthMonitor.destroy(); this.healthMonitor = null; } } catch (e) {}
     try { if (this.discovery?.stop) { await this.discovery.stop(); this.discovery = null; } } catch (e) {}

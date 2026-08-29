@@ -79,13 +79,6 @@ describe('P92.68 — backlog cross-source', () => {
     assert.ok(src.includes('smartTemperature'), 'smart temperature converter');
   });
 
-  it('WiFi DPValueParser covers enum/bitmap/raw Tuya types', () => {
-    const { parseDPValue } = require(path.join(ROOT, 'lib/tuya-local/DPValueParser'));
-    assert.strictEqual(parseDPValue(2, 'enum'), 2);
-    assert.deepStrictEqual(parseDPValue(0b101, 'bitmap'), [0, 2]);
-    assert.ok(Buffer.isBuffer(parseDPValue('aGVsbG8=', 'raw')), 'base64 raw');
-  });
-
   it('circadian curve delegates to SolarElevation when available', () => {
     const src = read('app.js');
     assert.ok(src.includes('solar.getElevation'), 'real sun position used');

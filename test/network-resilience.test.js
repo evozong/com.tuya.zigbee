@@ -83,13 +83,6 @@ describe('NetworkResilience runtime integration contracts', () => {
     assert.match(src, /MAX_RESPONSE = 65536/);
   });
 
-  it('TuyaCloudMQTT uses NetworkResilience guards', () => {
-    const src = read('lib/tuya-local/TuyaCloudMQTT.js');
-    assert.match(src, /NetworkResilience/);
-    assert.match(src, /MAX_MQTT_PAYLOAD_BYTES/);
-    assert.match(src, /getMqttConnectBreaker/);
-  });
-
   it('LocalFirstEngine callAI uses breaker + local cache', () => {
     const src = read('lib/LocalFirstEngine.js');
     assert.match(src, /createLocalCache\(32\)/);
