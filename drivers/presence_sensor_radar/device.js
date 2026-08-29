@@ -57,7 +57,8 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
 
   get sensorCapabilities() {
     const config = this._getRadarConfig();
-    const caps = new Set(['alarm_motion', 'alarm_human', 'button.1']);
+    const caps = new Set(['alarm_motion', 'button.1']);
+    if (!config.noPresenceAlarm) {caps.add('alarm_human');}
     const noBattery = this.mainsPowered
       || config.noBatteryCapability
       || config.suppressBatteryCapability
@@ -70,6 +71,7 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
       if (capability === 'measure_temperature' && config.noTemperature) {return;}
       if (capability === 'measure_humidity' && config.noHumidity) {return;}
       if (capability === 'onoff' && !config.hasRelay) {return;}
+      if (capability === 'alarm_generic' && config.noAlarmGeneric) {return;}
       caps.add(capability);
     };
 
@@ -195,6 +197,27 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
     return this._discovery;
   }
 
+  /**
+   * TuyaZigbeeDevice._blockBizarreValue() blanket-blocks measure_temperature/measure_humidity
+   * for any driver whose id contains "radar"/"presence"/"mmwave", assuming ghost/phantom data.
+   * That's wrong for combo sensors (e.g. HOBEIAN ZG-204Z* family) that have a real climate
+   * sensor alongside the PIR/radar — only defer to the blanket block when this device's own
+   * config says it has no real temperature/humidity source.
+   */
+  _blockBizarreValue(capability, value) {
+    if (capability === 'measure_temperature' || capability === 'measure_humidity') {
+      const config = this._getRadarConfig();
+      const hasRealSensor = capability === 'measure_temperature' ? !config.noTemperature : !config.noHumidity;
+      if (hasRealSensor) {
+        if (typeof value !== 'number') {return false;}
+        if (capability === 'measure_temperature' && (value < -40 || value > 85)) {return true;}
+        if (capability === 'measure_humidity' && (value < 0 || value > 100)) {return true;}
+        return false;
+      }
+    }
+    return super._blockBizarreValue(capability, value);
+  }
+
   async _applyRadarCapabilityProfile() {
     const requiredCaps = new Set(this.sensorCapabilities);
     const staleCaps = [
@@ -210,6 +233,16 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
       'measure_luminance.distance.zone2',
       'measure_luminance.distance.zone3',
       'measure_motion.classification',
+      'alarm_human',
+      'measure_luminance.distance',
+      'alarm_generic',
+      // Generic debug capabilities added unconditionally by TuyaUniversalBridge — not
+      // driven by this device's own dpMap, so it never showed up in sensorCapabilities.
+      'tuya_dp_raw',
+      'tuya_dp_value',
+      'tuya_dp_string',
+      'tuya_dp_bitmap',
+      'tuya_cluster_event',
     ];
 
     for (const cap of requiredCaps) {
@@ -400,10 +433,12 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
       }
 
       if (presence !== null) {
-        const changed = this.getCapabilityValue('alarm_human') !== presence;
-        this.safeSetCapabilityValue('alarm_human', presence).catch(() => {});
+        const changed = this.getCapabilityValue('alarm_motion') !== presence;
+        if (!config.noPresenceAlarm) {
+          this.safeSetCapabilityValue('alarm_human', presence).catch(() => {});
+        }
         this.safeSetCapabilityValue('alarm_motion', presence).catch(() => {});
-        if (changed) this._triggerPresenceFlows(presence);
+        if (changed && !config.noPresenceAlarm) this._triggerPresenceFlows(presence);
         return;
       }
       return;
@@ -500,6 +535,27 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
       if (mapping.setting && this.getSetting?.(mapping.setting) !== undefined) {
         this.setSettings({ [mapping.setting]: converted }).catch(() => {});
       }
+      return;
+    }
+
+    // F. Generic fallback for any other mapped capability (e.g. measure_temperature, measure_humidity, alarm_generic)
+    if (mapping.cap) {
+      let finalValue;
+      if (mapping.smartDivisor === true) {
+        const { smartParse } = require('../../lib/managers/SmartDivisorManager');
+        finalValue = smartParse(value, dpId, { capability: mapping.cap });
+      } else if (mapping.enumMap && Object.prototype.hasOwnProperty.call(mapping.enumMap, value)) {
+        finalValue = mapping.enumMap[value];
+      } else if (mapping.type === 'bool') {
+        finalValue = value === true || value === 1;
+      } else if (mapping.divisor) {
+        finalValue = value / mapping.divisor;
+      } else if (mapping.multiplier) {
+        finalValue = value * mapping.multiplier;
+      } else {
+        finalValue = value;
+      }
+      return this.safeSetCapabilityValue(mapping.cap, finalValue).catch(() => {});
     }
   }
 

@@ -245,6 +245,66 @@ const SENSOR_CONFIGS = {
     }
   },
 
+  // TYPE B3: ZG-204ZE MULTISENSOR — PIR-only variant (no mmWave)
+  // Same DP schema as ZG-204ZV, but confirmed via live capture (2026-08-22) to be
+  // pure-PIR: loses presence entirely after ~60-90s of true stillness, which real
+  // mmWave/radar would not do (it detects breathing-level micro-motion indefinitely).
+  // Kept as a separate entry from ZG_204ZV_MULTISENSOR so the alarm_human suppression
+  // below doesn't affect other ZG-204ZV units that haven't been verified either way.
+  'ZG_204ZE_PIR_ONLY': {
+    configName: 'ZG_204ZE_PIR_ONLY',
+    sensors: [
+      'ZG-204ZE', 'ZG-204ZQ',
+      // ZG-204ZQ 5-in-1 (presence + illuminance + temp/humidity) shares this DP schema
+      '_TZE200_p9zbdqgs', '_TZE204_p9zbdqgs',
+    ],
+    modelId: 'ZG-204ZE',
+    battery: true,
+    hasIlluminance: true,
+    noTemperature: false,
+    noHumidity: false,
+    noMmwave: true,
+    noPresenceAlarm: true,
+    // No SOS button confirmed on this unit — DP17/18 never seen in live captures
+    noAlarmGeneric: true,
+    luxSmoothingEnabled: true,
+    luxMinChangePercent: 15,
+    motionThrottleEnabled: true,
+    motionThrottleMs: 5000,
+    motionDebounceMs: 3000,
+    noIasMotion: true,
+    dpMap: {
+      1: { cap: 'alarm_motion', type: 'presence_bool' },
+      3: { cap: 'measure_temperature', smartDivisor: true },
+      4: { cap: 'measure_humidity', divisor: 1 },
+      9: { cap: 'measure_luminance', type: 'lux_direct' },
+      10: { cap: 'measure_battery', divisor: 1 },
+      17: { cap: 'alarm_generic', type: 'bool', flowTrigger: 'sos_pressed' },
+      18: { cap: 'alarm_generic', type: 'bool', flowTrigger: 'sos_pressed' },
+      101: { cap: 'measure_humidity', divisor: 1 },
+      106: { cap: 'measure_luminance', type: 'lux_direct' },
+      110: { cap: 'measure_battery', divisor: 1 },
+      111: { cap: 'measure_temperature', smartDivisor: true },
+      2: { cap: null, setting: 'fading_time', min: 0, max: 28800 },
+      11: { cap: null, setting: 'motion_detection_sensitivity', min: 0, max: 19 },
+      // v2026-08-22: renamed from illuminance_interval — 60s-fixed poll cycle proved this
+      // is the presence fade/hangover delay (constant 30 = ~30s clear delay observed live)
+      102: { cap: null, setting: 'fading_time', min: 1, max: 720 },
+      103: { cap: null, setting: 'temperature_unit' },
+      104: { cap: null, setting: 'temperature_calibration', min: -20, max: 20 },
+      105: { cap: null, setting: 'humidity_calibration', min: -30, max: 30 },
+      107: { cap: null, setting: 'indicator' },
+      // Confirmed static (always 0) across 5 distinct motion episodes in live capture — not a PIR channel
+      108: { cap: null, internal: 'unknown_dp108' },
+      109: { cap: null, internal: 'unknown_dp109' },
+      113: { cap: null, internal: 'radar_scene' },
+      119: { cap: null, internal: 'radar_breathing' },
+      122: { cap: null, internal: 'radar_energy' },
+      123: { cap: null, internal: 'radar_static_energy' },
+      124: { cap: null, internal: 'radar_self_test' },
+    }
+  },
+
   // TYPE D: TZE284_IADRO9BF (Low DP) — with multi-zone support (Idea #21)
   'TZE284_IADRO9BF': {
     configName: 'TZE284_IADRO9BF',
@@ -422,6 +482,7 @@ function getSensorConfig(manufacturerName, modelId = null) {
     if (validModelId) {
       const model = modelId.toUpperCase();
       if (model.includes('ZG-204ZM')) {return { ...SENSOR_CONFIGS.HOBEIAN_ZG204ZM, configName: 'HOBEIAN_ZG204ZM' };}
+      if (model.includes('ZG-204ZE') || model.includes('ZG-204ZQ')) {return { ...SENSOR_CONFIGS.ZG_204ZE_PIR_ONLY, configName: 'ZG_204ZE_PIR_ONLY' };}
       if (model.includes('ZG-204ZV')) {return { ...SENSOR_CONFIGS.ZG_204ZV_MULTISENSOR, configName: 'ZG_204ZV_MULTISENSOR' };}
     }
     return { ...SENSOR_CONFIGS.HOBEIAN_ZG204ZM, configName: 'HOBEIAN_ZG204ZM_FALLBACK' };
