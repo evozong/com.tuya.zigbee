@@ -296,6 +296,23 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
       }
     }
 
+    // Strip capability families a presence/PIR radar can NEVER legitimately have.
+    // A device paired while the driver was broken accumulates mis-learned
+    // capabilities in the auto-discovery stores (e.g. windowcoverings_set,
+    // dim, target_temperature) that then reappear on every init. This self-heals
+    // those without needing a re-pair.
+    const FOREIGN_CAP_PREFIXES = [
+      'windowcoverings', 'dim', 'light_', 'target_temperature', 'thermostat',
+      'valve', 'lock_', 'speaker_', 'volume_', 'channel_', 'homealarm',
+      'meter_', 'measure_power', 'measure_current', 'measure_voltage',
+    ];
+    for (const cap of this.getCapabilities()) {
+      if (requiredCaps.has(cap)) { continue; }
+      if (FOREIGN_CAP_PREFIXES.some(p => cap === p || cap.startsWith(p))) {
+        await this.removeCapability(cap).catch(e => this.log(`[RADAR] Could not remove foreign ${cap}: ${e.message}`));
+      }
+    }
+
     if (this.mainsPowered) {
       // P120: always strip phantom energy/climate caps on mains radars (clrdrnya / MTG075)
       for (const phantom of ['measure_battery', 'alarm_battery', 'measure_temperature', 'measure_humidity']) {
