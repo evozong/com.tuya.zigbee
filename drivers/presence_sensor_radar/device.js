@@ -95,6 +95,36 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
   }
 
   /**
+   * Race a promise against a timeout so a hang inside the heavy base
+   * onNodeInit() (e.g. a ZCL read/configureReporting that never resolves for
+   * an EF00-only Tuya device) can't stop this driver's own capability
+   * profiling / DP listeners / binding from running. Same pattern as
+   * drivers/dimmer_knob_scene_switch/device.js. Never rejects.
+   */
+  _withTimeout(promise, ms, label) {
+    return new Promise((resolve) => {
+      let settled = false;
+      const timer = this.homey.setTimeout(() => {
+        if (settled) { return; }
+        settled = true;
+        this.error(`[RADAR] ${label} timed out after ${ms}ms, continuing anyway`);
+        resolve(undefined);
+      }, ms);
+      Promise.resolve(promise).then(
+        (v) => { if (!settled) { settled = true; clearTimeout(timer); resolve(v); } },
+        (err) => {
+          if (!settled) {
+            settled = true;
+            clearTimeout(timer);
+            this.error(`[RADAR] ${label} failed:`, err && err.message);
+            resolve(undefined);
+          }
+        }
+      );
+    });
+  }
+
+  /**
    * v8.0.1: Keep alarm_human (presence) in sync with alarm_motion.
    * Forum bug (ka8l86iu): the device exposes motion but never presence.
    * Root cause: ZCL occupancy (0x0406) updates in the base class only feed
@@ -113,12 +143,21 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
 
   async onNodeInit({ zclNode }) {
     // v5.11.139: Call super.onNodeInit() FIRST to initialize TuyaZigbeeDevice base class
-    // which provides _safeInvoke and other L14 features
-    try {
-      await super.onNodeInit({ zclNode });
-    } catch (err) {
-      this.log('[RADAR] Base init error:', err.message);
-    }
+    // which provides _safeInvoke and other L14 features.
+    // Guarded: the base init can HANG (not throw) for EF00-only Tuya radars —
+    // observed on _TZE200_p9zbdqgs — which would silently skip everything below
+    // (capability profile, DP listeners, binding, polling), leaving the device
+    // stuck on the raw compose manifest. Cap the wait and continue regardless.
+    await this._withTimeout(
+      Promise.resolve()
+        .then(() => super.onNodeInit({ zclNode }))
+        .catch((err) => { this.log('[RADAR] Base init error:', err && err.message); }),
+      20000,
+      'super.onNodeInit',
+    );
+
+    // Base init may have bailed/hung before it stored the node reference.
+    this.zclNode = this.zclNode || zclNode;
 
     this.log('[RADAR] v8.0.0 Ultimate Initializing...');
 
