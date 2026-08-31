@@ -1,59 +1,63 @@
 {
   "triggers": [
     {
-      "id": "dimmer_knob_scene_switch_button_pressed",
+      "id": "dimmer_knob_scene_switch_gang2_turned_on",
       "title": {
-        "en": "Scene button pressed",
-        "fr": "Bouton de scène appuyé",
-        "nl": "Scèneknop ingedrukt",
-        "de": "Szenentaste gedrückt"
+        "en": "Bottom-left button turned on",
+        "fr": "Bouton bas-gauche allumé",
+        "nl": "Knop linksonder aangezet",
+        "de": "Taste unten-links eingeschaltet"
       },
-      "args": [
-        {
-          "name": "button",
-          "type": "dropdown",
-          "title": {
-            "en": "Button",
-            "fr": "Bouton",
-            "nl": "Knop",
-            "de": "Taste"
-          },
-          "values": [
-            { "id": "1", "title": { "en": "Bottom-left" } },
-            { "id": "2", "title": { "en": "Bottom-right" } }
-          ]
-        },
-        {
-          "name": "press",
-          "type": "dropdown",
-          "title": {
-            "en": "Press type",
-            "fr": "Type d'appui"
-          },
-          "values": [
-            { "id": "single", "title": { "en": "Single" } },
-            { "id": "double", "title": { "en": "Double" } },
-            { "id": "long", "title": { "en": "Long" } }
-          ]
-        }
-      ],
-      "tokens": [
-        {
-          "name": "button",
-          "type": "string",
-          "title": { "en": "Button" },
-          "example": "1"
-        },
-        {
-          "name": "press",
-          "type": "string",
-          "title": { "en": "Press type" },
-          "example": "single"
-        }
-      ],
       "titleFormatted": {
-        "en": "Scene button [[button]] pressed ([[press]])",
-        "fr": "Bouton de scène [[button]] appuyé ([[press]])"
+        "en": "Bottom-left button turned on",
+        "fr": "Bouton bas-gauche allumé",
+        "nl": "Knop linksonder aangezet",
+        "de": "Taste unten-links eingeschaltet"
+      }
+    },
+    {
+      "id": "dimmer_knob_scene_switch_gang2_turned_off",
+      "title": {
+        "en": "Bottom-left button turned off",
+        "fr": "Bouton bas-gauche éteint",
+        "nl": "Knop linksonder uitgezet",
+        "de": "Taste unten-links ausgeschaltet"
+      },
+      "titleFormatted": {
+        "en": "Bottom-left button turned off",
+        "fr": "Bouton bas-gauche éteint",
+        "nl": "Knop linksonder uitgezet",
+        "de": "Taste unten-links ausgeschaltet"
+      }
+    },
+    {
+      "id": "dimmer_knob_scene_switch_gang3_turned_on",
+      "title": {
+        "en": "Bottom-right button turned on",
+        "fr": "Bouton bas-droite allumé",
+        "nl": "Knop rechtsonder aangezet",
+        "de": "Taste unten-rechts eingeschaltet"
+      },
+      "titleFormatted": {
+        "en": "Bottom-right button turned on",
+        "fr": "Bouton bas-droite allumé",
+        "nl": "Knop rechtsonder aangezet",
+        "de": "Taste unten-rechts eingeschaltet"
+      }
+    },
+    {
+      "id": "dimmer_knob_scene_switch_gang3_turned_off",
+      "title": {
+        "en": "Bottom-right button turned off",
+        "fr": "Bouton bas-droite éteint",
+        "nl": "Knop rechtsonder uitgezet",
+        "de": "Taste unten-rechts ausgeschaltet"
+      },
+      "titleFormatted": {
+        "en": "Bottom-right button turned off",
+        "fr": "Bouton bas-droite éteint",
+        "nl": "Knop rechtsonder uitgezet",
+        "de": "Taste unten-rechts ausgeschaltet"
       }
     },
     {
@@ -78,6 +82,130 @@
       "titleFormatted": {
         "en": "Color temperature changed to [[color_temperature]]",
         "fr": "Température de couleur changée à [[color_temperature]]"
+      }
+    }
+  ],
+  "conditions": [
+    {
+      "id": "dimmer_knob_scene_switch_gang2_is_on",
+      "title": {
+        "en": "Bottom-left button is !{{on|off}}",
+        "fr": "Bouton bas-gauche est !{{allumé|éteint}}",
+        "nl": "Knop linksonder is !{{aan|uit}}",
+        "de": "Taste unten-links ist !{{ein|aus}}"
+      },
+      "titleFormatted": {
+        "en": "Bottom-left button is !{{on|off}}",
+        "fr": "Bouton bas-gauche est !{{allumé|éteint}}",
+        "nl": "Knop linksonder is !{{aan|uit}}",
+        "de": "Taste unten-links ist !{{ein|aus}}"
+      }
+    },
+    {
+      "id": "dimmer_knob_scene_switch_gang3_is_on",
+      "title": {
+        "en": "Bottom-right button is !{{on|off}}",
+        "fr": "Bouton bas-droite est !{{allumé|éteint}}",
+        "nl": "Knop rechtsonder is !{{aan|uit}}",
+        "de": "Taste unten-rechts ist !{{ein|aus}}"
+      },
+      "titleFormatted": {
+        "en": "Bottom-right button is !{{on|off}}",
+        "fr": "Bouton bas-droite est !{{allumé|éteint}}",
+        "nl": "Knop rechtsonder is !{{aan|uit}}",
+        "de": "Taste unten-rechts ist !{{ein|aus}}"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "dimmer_knob_scene_switch_gang2_turn_on",
+      "title": {
+        "en": "Turn on bottom-left button",
+        "fr": "Allumer bouton bas-gauche",
+        "nl": "Knop linksonder aanzetten",
+        "de": "Taste unten-links einschalten"
+      },
+      "titleFormatted": {
+        "en": "Turn on bottom-left button",
+        "fr": "Allumer bouton bas-gauche",
+        "nl": "Knop linksonder aanzetten",
+        "de": "Taste unten-links einschalten"
+      }
+    },
+    {
+      "id": "dimmer_knob_scene_switch_gang2_turn_off",
+      "title": {
+        "en": "Turn off bottom-left button",
+        "fr": "Éteindre bouton bas-gauche",
+        "nl": "Knop linksonder uitzetten",
+        "de": "Taste unten-links ausschalten"
+      },
+      "titleFormatted": {
+        "en": "Turn off bottom-left button",
+        "fr": "Éteindre bouton bas-gauche",
+        "nl": "Knop linksonder uitzetten",
+        "de": "Taste unten-links ausschalten"
+      }
+    },
+    {
+      "id": "dimmer_knob_scene_switch_gang2_toggle",
+      "title": {
+        "en": "Toggle bottom-left button",
+        "fr": "Basculer bouton bas-gauche",
+        "nl": "Knop linksonder wisselen",
+        "de": "Taste unten-links umschalten"
+      },
+      "titleFormatted": {
+        "en": "Toggle bottom-left button",
+        "fr": "Basculer bouton bas-gauche",
+        "nl": "Knop linksonder wisselen",
+        "de": "Taste unten-links umschalten"
+      }
+    },
+    {
+      "id": "dimmer_knob_scene_switch_gang3_turn_on",
+      "title": {
+        "en": "Turn on bottom-right button",
+        "fr": "Allumer bouton bas-droite",
+        "nl": "Knop rechtsonder aanzetten",
+        "de": "Taste unten-rechts einschalten"
+      },
+      "titleFormatted": {
+        "en": "Turn on bottom-right button",
+        "fr": "Allumer bouton bas-droite",
+        "nl": "Knop rechtsonder aanzetten",
+        "de": "Taste unten-rechts einschalten"
+      }
+    },
+    {
+      "id": "dimmer_knob_scene_switch_gang3_turn_off",
+      "title": {
+        "en": "Turn off bottom-right button",
+        "fr": "Éteindre bouton bas-droite",
+        "nl": "Knop rechtsonder uitzetten",
+        "de": "Taste unten-rechts ausschalten"
+      },
+      "titleFormatted": {
+        "en": "Turn off bottom-right button",
+        "fr": "Éteindre bouton bas-droite",
+        "nl": "Knop rechtsonder uitzetten",
+        "de": "Taste unten-rechts ausschalten"
+      }
+    },
+    {
+      "id": "dimmer_knob_scene_switch_gang3_toggle",
+      "title": {
+        "en": "Toggle bottom-right button",
+        "fr": "Basculer bouton bas-droite",
+        "nl": "Knop rechtsonder wisselen",
+        "de": "Taste unten-rechts umschalten"
+      },
+      "titleFormatted": {
+        "en": "Toggle bottom-right button",
+        "fr": "Basculer bouton bas-droite",
+        "nl": "Knop rechtsonder wisselen",
+        "de": "Taste unten-rechts umschalten"
       }
     }
   ]

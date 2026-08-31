@@ -19,44 +19,28 @@
     "light_temperature",
     "onoff.gang2",
     "onoff.gang3",
-    "power_on_behavior",
-    "button.1",
-    "button.2"
+    "power_on_behavior"
   ],
   "capabilitiesOptions": {
     "onoff.gang2": {
       "title": {
-        "en": "Scene Switch 1",
-        "fr": "Bouton de Scène 1",
-        "nl": "Scèneknop 1",
-        "de": "Szenentaste 1"
-      }
+        "en": "Bottom-left button",
+        "fr": "Bouton bas-gauche",
+        "nl": "Knop linksonder",
+        "de": "Taste unten-links"
+      },
+      "insightsTitleTrue": { "en": "Bottom-left button turned on" },
+      "insightsTitleFalse": { "en": "Bottom-left button turned off" }
     },
     "onoff.gang3": {
       "title": {
-        "en": "Scene Switch 2",
-        "fr": "Bouton de Scène 2",
-        "nl": "Scèneknop 2",
-        "de": "Szenentaste 2"
-      }
-    },
-    "button.1": {
-      "title": {
-        "en": "Scene Button 1",
-        "fr": "Bouton de Scène 1"
+        "en": "Bottom-right button",
+        "fr": "Bouton bas-droite",
+        "nl": "Knop rechtsonder",
+        "de": "Taste unten-rechts"
       },
-      "maintenanceAction": true,
-      "getable": false,
-      "setable": false
-    },
-    "button.2": {
-      "title": {
-        "en": "Scene Button 2",
-        "fr": "Bouton de Scène 2"
-      },
-      "maintenanceAction": true,
-      "getable": false,
-      "setable": false
+      "insightsTitleTrue": { "en": "Bottom-right button turned on" },
+      "insightsTitleFalse": { "en": "Bottom-right button turned off" }
     }
   },
   "images": {

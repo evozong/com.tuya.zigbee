@@ -2,7 +2,6 @@
 
 const LightBase = require('../../lib/devices/UnifiedLightBase');
 const { UniversalDPSender } = require('../../lib/tuya/UniversalDPSender');
-const { resolve: resolvePressType } = require('../../lib/utils/TuyaPressTypeMap');
 
 const DP_TYPE_NAMES = { 0: 'raw', 1: 'bool', 2: 'value', 3: 'string', 4: 'enum', 5: 'bitmap' };
 
@@ -10,11 +9,12 @@ const DP_TYPE_NAMES = { 0: 'raw', 1: 'bool', 2: 'value', 3: 'string', 4: 'enum',
  * X3-style dimmer knob switch: top-left power button + knob drive a
  * dimmable/tunable-white channel (DP102/103/107), the C/W button just
  * flips the knob's adjustment_mode (DP105) between brightness/color temp,
- * and the two bottom scene buttons are independent relay gangs
- * (DP121/122) that also report press events (DP111/112) for scene flows.
- * DP numbers are taken from the Zigbee2MQTT schema for _TZE284/_TZE200_tgeqdjgk
- * (TS0601) and do NOT match the generic DP1/DP2/DP3 scheme UnifiedLightBase
- * assumes by default, so on/off/dim/color-temp writes are overridden below.
+ * and the two bottom buttons are independent relay gangs — bottom-left =
+ * DP121 (onoff.gang2), bottom-right = DP122 (onoff.gang3). Confirmed by live
+ * capture on _TZE284_tgeqdjgk: a physical press reports only DP121/122; there
+ * are NO separate scene/press-event DPs (111/112). The DP numbers do not match
+ * the generic DP1/2/3 scheme UnifiedLightBase assumes, so on/off/dim/color-temp
+ * writes are overridden below.
  */
 class DimmerKnobSceneSwitchDevice extends LightBase {
 
@@ -91,6 +91,11 @@ class DimmerKnobSceneSwitchDevice extends LightBase {
     this.log('[DIMMER-KNOB-SCENE] onNodeInit start');
     await this.removeCapability('measure_battery').catch(() => {});
     await this.removeCapability('alarm_battery').catch(() => {});
+    // This hardware never emits scene/press-event DPs (confirmed by capture:
+    // only DP121/122 relay-state DPs fire on a physical press). The button.*
+    // maintenance capabilities had no data source and no listener — drop them.
+    await this.removeCapability('button.1').catch(() => {});
+    await this.removeCapability('button.2').catch(() => {});
 
     await this._withTimeout(super.onNodeInit({ zclNode }), 15000, 'super.onNodeInit');
     this.log('[DIMMER-KNOB-SCENE] super.onNodeInit settled, continuing with custom setup');
@@ -246,17 +251,29 @@ class DimmerKnobSceneSwitchDevice extends LightBase {
   }
 
   _handleDP(dpId, rawValue) {
+    const dp = parseInt(dpId, 10);
+
+    // DP121/122 = bottom-left / bottom-right relay state. super._handleDP applies
+    // the dpMappings entry; compare before/after and fire the state-change flow
+    // triggers (Homey has no auto-generated cards for onoff.gang* sub-caps).
+    if (dp === 121 || dp === 122) {
+      const cap = dp === 121 ? 'onoff.gang2' : 'onoff.gang3';
+      const key = dp === 121 ? 'gang2' : 'gang3';
+      const before = this.getCapabilityValue(cap);
+      super._handleDP(dpId, rawValue);
+      const after = this.getCapabilityValue(cap);
+      if (after !== before && (after === true || after === false)) {
+        const id = `dimmer_knob_scene_switch_${key}_turned_${after ? 'on' : 'off'}`;
+        try {
+          this.homey.flow.getDeviceTriggerCard(id).trigger(this, {}, {}).catch((e) => this.error(e));
+        } catch (e) { this.error(`[DIMMER-KNOB-SCENE] trigger ${id}: ${e.message}`); }
+      }
+      return;
+    }
+
     super._handleDP(dpId, rawValue);
 
-    if (dpId === 111 || dpId === 112) {
-      const button = dpId === 111 ? '1' : '2';
-      const press = resolvePressType(rawValue, 'DIMMER-KNOB-SCENE');
-      this.log(`[DIMMER-KNOB-SCENE] scene button ${button} pressed (${press})`);
-      const card = this.homey.flow.getDeviceTriggerCard('dimmer_knob_scene_switch_button_pressed');
-      if (card) {
-        card.trigger(this, { button, press }, { button, press }).catch(this.error);
-      }
-    } else if (dpId === 131 || dpId === 132) {
+    if (dpId === 131 || dpId === 132) {
       this.log(`[DIMMER-KNOB-SCENE] switch_mode_l${dpId === 131 ? 1 : 2} = ${rawValue}`);
     } else if (dpId === 105) {
       this.log(`[DIMMER-KNOB-SCENE] adjustment_mode = ${rawValue}`);
