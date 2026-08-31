@@ -1,6 +1,6 @@
 {
   "name": "com.evozong.tuya.zigbee",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Tuyaniverse - local Zigbee control for Tuya devices on Homey Pro",
   "main": "app.js",
   "scripts": {

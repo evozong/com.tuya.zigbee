@@ -1,5 +1,8 @@
 {
   "1.0.0": {
     "en": "Initial release of Tuyaniverse app, forked from dlnraja/com.tuya.zigbee v9.0.626."
+  },
+  "1.0.1": {
+    "en": "Fixes: restore lib/util (devices failed to init on Homey); correct temperature & battery readings on ZG-204ZQ presence sensors; guard radar init against base hangs. Adds flow cards (state condition, turned on/off triggers, on/off/toggle actions) for the dimmer knob's two bottom buttons."
   }
 }
