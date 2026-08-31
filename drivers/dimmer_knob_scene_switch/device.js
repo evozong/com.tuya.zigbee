@@ -100,6 +100,14 @@ class DimmerKnobSceneSwitchDevice extends LightBase {
     await this._withTimeout(super.onNodeInit({ zclNode }), 15000, 'super.onNodeInit');
     this.log('[DIMMER-KNOB-SCENE] super.onNodeInit settled, continuing with custom setup');
 
+    // Seed last-known gang state from the persisted capability values so the
+    // first DP121/122 report after a restart (which just echoes the current
+    // state) does not fire a spurious turned_on/off flow trigger.
+    this._gangState = {
+      gang2: this.getCapabilityValue('onoff.gang2') === true,
+      gang3: this.getCapabilityValue('onoff.gang3') === true,
+    };
+
     for (const [dp, cap] of [[121, 'onoff.gang2'], [122, 'onoff.gang3']]) {
       try {
         if (this.hasCapability(cap)) {
@@ -253,21 +261,75 @@ class DimmerKnobSceneSwitchDevice extends LightBase {
   _handleDP(dpId, rawValue) {
     const dp = parseInt(dpId, 10);
 
-    // DP121/122 = bottom-left / bottom-right relay state. super._handleDP applies
-    // the dpMappings entry; compare before/after and fire the state-change flow
-    // triggers (Homey has no auto-generated cards for onoff.gang* sub-caps).
+    // DP121 = bottom-left relay (onoff.gang2), DP122 = bottom-right (onoff.gang3).
+    // This _TZE284_tgeqdjgk firmware has cross-talk: pressing one bottom button
+    // makes it also emit a spurious burst on the OTHER button's DP ~100-150ms
+    // later (often a rapid true/false/true). A real press is a single clean
+    // report with no recent change on the other gang. So: ignore a gang report
+    // that lands within the cross-talk window of the other gang's last real
+    // change, and debounce what's left before touching the capability / firing
+    // the flow trigger (Homey has no auto cards for onoff.gang* sub-caps).
     if (dp === 121 || dp === 122) {
-      const cap = dp === 121 ? 'onoff.gang2' : 'onoff.gang3';
       const key = dp === 121 ? 'gang2' : 'gang3';
-      const before = this.getCapabilityValue(cap);
-      super._handleDP(dpId, rawValue);
-      const after = this.getCapabilityValue(cap);
-      if (after !== before && (after === true || after === false)) {
-        const id = `dimmer_knob_scene_switch_${key}_turned_${after ? 'on' : 'off'}`;
-        try {
-          this.homey.flow.getDeviceTriggerCard(id).trigger(this, {}, {}).catch((e) => this.error(e));
-        } catch (e) { this.error(`[DIMMER-KNOB-SCENE] trigger ${id}: ${e.message}`); }
+      const other = dp === 121 ? 'gang3' : 'gang2';
+      const cap = dp === 121 ? 'onoff.gang2' : 'onoff.gang3';
+      const now = Date.now();
+      const BURST_WINDOW_MS = 500;   // a real press is 1 clean report; >1 in here = chatter
+      const CROSSTALK_MS = 600;      // ignore a report this soon after the OTHER gang was active
+      const SETTLE_MS = 300;
+
+      this._gangActivity = this._gangActivity || {};
+      this._gangState = this._gangState || {};
+      this._gangTimers = this._gangTimers || {};
+      this._gangPending = this._gangPending || {};
+      this._gangReports = this._gangReports || { gang2: [], gang3: [] };
+
+      const arr = this._gangReports[key];
+      arr.push(now);
+      while (arr.length && now - arr[0] > BURST_WINDOW_MS) { arr.shift(); }
+
+      // 1) This _TZE284_tgeqdjgk firmware, on a real press of one bottom button,
+      //    also emits a spurious burst on the OTHER button's DP — a rapid
+      //    true/false/true. A physical press is always a single clean report, so
+      //    >1 report inside BURST_WINDOW_MS = cross-talk chatter: drop it, cancel
+      //    any pending fire, hold the last real value.
+      if (arr.length >= 2) {
+        this.log(`[DIMMER-KNOB-SCENE] ${key} burst (${arr.length}/${now - arr[0]}ms) — cross-talk, holding ${this._gangState[key] === true}`);
+        if (this._gangTimers[key]) { this.homey.clearTimeout(this._gangTimers[key]); this._gangTimers[key] = null; }
+        this.setCapabilityValue(cap, this._gangState[key] === true).catch(() => {});
+        return;
       }
+
+      // 2) A lone report that lands right after the other gang was active is also
+      //    cross-talk (the accompanying single-shot variant).
+      if (this._gangActivity[other] && (now - this._gangActivity[other]) < CROSSTALK_MS) {
+        this.log(`[DIMMER-KNOB-SCENE] ${key} report ignored (cross-talk from ${other})`);
+        this.setCapabilityValue(cap, this._gangState[key] === true).catch(() => {});
+        return;
+      }
+      this._gangActivity[key] = now; // this gang is active now — arms its cross-talk window
+
+      const on = rawValue === true || rawValue === 1 || rawValue === '1'
+        || (Buffer.isBuffer(rawValue) && rawValue.length > 0 && rawValue[rawValue.length - 1] === 1);
+
+      this._gangPending[key] = on;
+      if (this._gangTimers[key]) { this.homey.clearTimeout(this._gangTimers[key]); }
+      this._gangTimers[key] = this.homey.setTimeout(() => {
+        this._gangTimers[key] = null;
+        // If a burst formed while we waited, the burst branch already handled it.
+        if (this._gangReports[key].length >= 2) { return; }
+        const settled = this._gangPending[key];
+        if (this._gangState[key] === settled) { return; }
+        this._gangState[key] = settled;
+        this._gangActivity[key] = Date.now(); // real change — (re)open the cross-talk window
+        this.setCapabilityValue(cap, settled).catch(() => {});
+        const id = `dimmer_knob_scene_switch_${key}_turned_${settled ? 'on' : 'off'}`;
+        this.log(`[DIMMER-KNOB-SCENE] ${key} settled ${settled} → firing ${id}`);
+        try {
+          this.homey.flow.getDeviceTriggerCard(id).trigger(this, {}, {})
+            .catch((e) => this.error(`[DIMMER-KNOB-SCENE] ${id}:`, e.message));
+        } catch (e) { this.error(`[DIMMER-KNOB-SCENE] trigger ${id} unavailable:`, e.message); }
+      }, SETTLE_MS);
       return;
     }
 
